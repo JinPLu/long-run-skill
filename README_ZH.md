@@ -11,7 +11,7 @@
 挂一轮 12–24 小时的无人值守长跑，最容易踩进两种极端：只丢一句空泛愿望，模型跑偏十几个小时；写成细密的施工工单，强模型又会被宿主的逐条审计绑死成“清单适配器”，既不敢质疑旧前提，还常因偏小的硬卡时上限把整排 GPU 晾着空转。**Long Run（`long-run`）** 是一个零依赖的 Agent 技能（`SKILL.md`），把长跑委托收束成清晰的两步：
 
 1. **先只读对齐，问清再出稿：** 用社区通用大白话按「核心创新槽位 vs 复用底座」讲清跑完手里多出什么；把真实卡池容量与单价估算并排摆出来由你定算力授权（绝不擅自画小上限）；把 2–3 个真正决定成败的未决项一次问清。
-2. **极简高自由度委托（约 20–30 行）：** 只给终态、2–3 条带原因的真红线、凭一手证据推翻旧结论的授权、一屏无右边框 ASCII 交付地图，以及锁路线与终裁前的盲测异构只读复核。
+2. **去重极简的高自由度委托（约 15–25 行）：** 只给一句话主线与核心押注、2–3 条带原因的真红线、凭一手证据推翻旧结论的授权、一张不与正文重复的精简 ASCII 交付地图，以及覆盖三大引擎的执行入口、盲测异构审查与隔离跨端委派协议。
 
 ## 30 秒上手
 
@@ -68,16 +68,17 @@ cp -R long-run-skill/skills/long-run /path/to/skills/
 - **给开放空间，不写施工清单：** Codex 续跑审计、Claude Code 停机裁判与 Antigravity stop hook 会把目标书里的每一行都当硬义务。`long-run` 只交代终态，把具体方法与数据视作“可凭一手证据推翻替换的起点设想”，冻结契约严格收紧在 2–3 条真底线。
 - **第一性原理 + 单一贡献槽位：** 明确哪 1 个槽位承载真正的非显然前沿创新（接口/脚手架、核心方法、训练策略、基准与数据），其余层一律直接复用公开基准与近邻工作；全程大白话与「基模 + 改进」命名，拒绝 `D1/L1'''` 等内部暗号。
 - **算力账本透明，不擅自画小上限：** 把卡池实际容量（卡数 × 时窗与排队现状）和真实单价估算并排展示；自有/多卡池默认优先提供“窗口内敞开用足 + 空卡/死循环及时释卡”，绝不把最小估算偷偷变成偏小的硬卡时上限。
-- **盲测异构只读复核：** 锁路线与终裁前调用另一家独立只读 CLI（`Codex` / `Claude Code` / `Antigravity`，见 [`references/cross-review.md`](skills/long-run/references/cross-review.md)）直查原始代码与日志，防同源盲区。
+- **零重复、零起草套话：** 期望成果只在精简 ASCII 地图里写一次，完整数据集/基线表留在项目文档，CLI 参数留在 [`references/cross-review.md`](skills/long-run/references/cross-review.md) ——绝不正文地图写两遍，也绝不把起草人守则抄成废话塞进目标书。
+- **三端执行、交叉盲审与跨端委派清晰分层：** 把 `Codex` / `Claude Code` / `Antigravity` 的宿主长跑执行机制（[`references/hosts.md`](skills/long-run/references/hosts.md)）与三端互调的**只读盲审** vs **独立工作树委派执行**（[`references/cross-review.md`](skills/long-run/references/cross-review.md)）拆清，避免同源互审、超时截断和写冲突。
 
 ## 两种模式与三大引擎按需挂载
 
 | 内置模块 | 适用场景 |
 | --- | --- |
-| [`skills/long-run/SKILL.md`](skills/long-run/SKILL.md) | 默认加载 —— 主线推进委托、只读对齐、算力透明授权、一屏 ASCII 交付地图与长跑复盘（全篇仅约 1,250 词，英文指令自动跟随你的提问语言）。 |
-| [`references/exploratory-runs.md`](skills/long-run/references/exploratory-runs.md) | 探索定题型长跑 —— 第一性原理价值锚、挖掘仓内本地知识库寻找跨领域非显然机制、先预测后跑真实判别性小实验、逐轮沉淀地图。 |
-| [`references/hosts.md`](skills/long-run/references/hosts.md) | 引擎入口机制 —— **Codex**（Persistent / `/goal` 续跑审计）、**Claude Code**（`/goal` 仅看对话的停机裁判）、**Antigravity**（`/goal` stop hook 与 `/schedule`）。 |
-| [`references/cross-review.md`](skills/long-run/references/cross-review.md) | 盲测异构只读 CLI 协议（只传中性问题与原始路径、显式超时、走订阅额度）。 |
+| [`skills/long-run/SKILL.md`](skills/long-run/SKILL.md) | 默认加载 —— 主线推进委托、只读对齐、算力透明授权、去重极简目标书 + 精简 ASCII 交付地图与长跑复盘（约 1,100 词，英文指令自动跟随你的提问语言）。 |
+| [`references/exploratory-runs.md`](skills/long-run/references/exploratory-runs.md) | 探索定题型长跑 —— 真实价值锚、挖掘仓内笔记寻找跨领域非显然机制、先预测后跑真实判别性小实验、逐轮沉淀地图。 |
+| [`references/hosts.md`](skills/long-run/references/hosts.md) | 三大引擎执行速查表 —— **Codex**（Persistent / `/goal` 与 `codex exec`）、**Claude Code**（`/goal` 仅看对话裁判与 `claude -p`）、**Antigravity**（`/goal` stop hook 与 `agy -p`），含无人值守权限与压缩恢复。 |
+| [`references/cross-review.md`](skills/long-run/references/cross-review.md) | 三端跨 CLI 互调协议 —— 异构配对防呆表、**盲测只读交叉审查**与**独立工作树跨端委派执行**的实测命令模板及目标书一句话写法。 |
 
 ## 姊妹项目协同闭环
 

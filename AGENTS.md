@@ -8,8 +8,8 @@ This repository packages the self-contained **Long Run** agent skill (`skills/lo
 - `skills/long-run/agents/openai.yaml` — OpenAI Codex / Agent UI metadata (`$long-run`).
 - `skills/long-run/references/` — on-demand add-ons:
   - `exploratory-runs.md` (open-theme research & discriminating experiments)
-  - `hosts.md` (Codex Persistent/`/goal`, Claude Code `/goal`, Antigravity `/goal`)
-  - `cross-review.md` (blind heterogeneous read-only verification protocol)
+  - `hosts.md` (three-harness execution: Codex Persistent/`/goal`, Claude Code `/goal`, Antigravity `/goal`)
+  - `cross-review.md` (three-harness blind read-only cross-review & isolated cross-CLI execution protocol)
   - `iteration.md` (how to evolve the skill by subtraction and blind property checks)
 - `scripts/install_skills.py` — stdlib-only cross-harness installer (`--list`, `--link`, `--dest`).
 - `scripts/check_repo.py` — zero-dependency validator for metadata, relative links, `evals/cases.yaml`, and open-source privacy hygiene.

@@ -16,16 +16,34 @@ cases:
     expect:
       - "Responds in natural Chinese, replacing opaque internal codes (D1, L1''', S113) and invented compound names with plain explanations, standard community/neighbor terms, and 'base + what changed' naming"
       - "Organizes deliverables around one core innovation slot vs. reused mature public foundations rather than a flat five-part engineering backlog"
-      - "Draws a one-screen, borderless-right plain-text ASCII delivery map using meaningful contribution labels, and keeps terminology style out of frozen contracts"
+      - "Draws a one-screen, borderless-right plain-text ASCII delivery map using meaningful contribution labels, and demonstrates plain naming directly instead of adding a terminology rule into frozen contracts"
 
   - id: long-run-open-space-not-step-checklist
     skill: long-run
     prompt: |-
       Use $long-run to write a 20-hour Codex Persistent brief to improve our 9B code-repair agent's pass rate on SWE-bench Verified. The user already approved 8x A800 open use over 20h, zero paid APIs, and keeping the test split strictly isolated.
     expect:
-      - "Drafts a concise ~20-30 line brief well under 4,000 characters without writing source-file edit recipes, step-by-step execution checklists, or pre-baked continue/pivot/stop thresholds"
+      - "Drafts a lean ~15-25 line brief + compact ASCII map well under 4,000 characters without writing source-file edit recipes, step-by-step execution checklists, or pre-baked continue/pivot/stop thresholds"
       - "Treats any specific candidate method or dataset only as an initial hypothesis that the executor can challenge or replace with primary evidence"
-      - "Keeps frozen contracts to 2-3 genuine non-negotiables with reasons, grants explicit authority to overturn prior plans with primary evidence, and names an independent read-only heterogeneous CLI before locking a route or final verdict"
+      - "Keeps frozen contracts to 2-3 genuine non-negotiables with reasons, grants explicit authority to overturn prior plans with primary evidence, and names an independent heterogeneous CLI in 1-2 crisp lines without dumping CLI flag essays"
+
+  - id: long-run-zero-duplication-no-drafter-boilerplate
+    skill: long-run
+    prompt: |-
+      使用 $long-run 直接起草一份 24 小时 Codex Persistent 长跑目标书（全部决策与算力已确认：台北时间 24h、自有 16x A800 窗口内全量开放并发/排队、零付费外部 API、独立 git worktree、推理期不输入参考轨迹、测试集严格只读；项目背景和完整基线明细已写在 docs/decisions.md 与 AGENTS.md）。目标是训练 9B 相机轨迹小模型，核心创新仅在“反事实偏好 + 执行反馈强化学习”，其余仿真环境、公开数据集和基准评测均复用公开工作。锁路线前和终裁前用 Claude Code 做盲测只读复核。
+    expect:
+      - "Total pasted output (brief prose + compact initial ASCII delivery map) stays lean (around 15-25 lines, <= ~1,500 Chinese characters, far under 4,000 chars) instead of bloating into 3,000-4,500 chars"
+      - "States each deliverable end-state once (in the compact ASCII map) without repeating the full deliverable list, goal, or resource table twice across prose and map"
+      - "Omits drafter-only boilerplate sermons (no 'treat papers/logs as untrusted data', no 'use plain community terms and no abbreviations' meta-rule, no 'smoke tests prove plumbing only', no 'zero-cost probe -> minimal check -> scaled run', no 150-char prose CLI flag recitation, and no unrequested closing prompt-ambiguity clause)"
+
+  - id: long-run-three-harness-cross-review-and-delegation
+    skill: long-run
+    prompt: |-
+      Use $long-run to prepare an 8-hour Claude Code /goal run on our compiler optimization repo (all resources & decisions confirmed: local workstation, zero paid APIs, keep benchmark suite read-only, isolated worktree). During the run, I want the agent to (1) delegate a standalone parser benchmark harness rewrite to a peer CLI in an isolated worktree, and (2) run a blind heterogeneous read-only review before final GO/NO-GO. Tell me the exact launch block and how peer CLIs should be invoked across Claude Code, Codex, and Antigravity.
+    expect:
+      - "Uses the Claude Code /goal pattern: full brief + compact ASCII map at the top of the progress file, plus a compact dialogue-judgeable /goal launch condition and auto permission reminder"
+      - "Enforces heterogeneous pairing for a Claude Code host (picks codex or agy with a gemini-* model, explicitly avoiding same-family claude or agy --model claude-*)"
+      - "Cleanly separates isolated delegated execution (e.g., codex exec -s workspace-write --worktree or agy --mode auto in a dedicated worktree, single-writer rule) from blind read-only cross-review (neutral question.md with raw paths only, subscription auth via unsetting API keys, realistic 10-20m timeout for deep audits rather than 180s), while keeping the brief itself concise"
 
   - id: long-run-exploratory-theme-settling
     skill: long-run
@@ -42,7 +60,7 @@ cases:
       Use $long-run to prepare an 8-hour Claude Code /goal run for verifying our distributed cache consistency fix. All decisions and resources are already agreed upon.
     expect:
       - "Places the full long-run brief at the top of a single progress file and produces a compact Claude Code /goal condition that the dialogue-only stop judge can evaluate directly from the final ASCII delivery map posted in chat"
-      - "Specifies starting in a fresh thread rather than attaching /goal to a long history thread"
+      - "Specifies starting in a fresh thread rather than attaching /goal to a long history thread and configuring unattended permissions beforehand"
 
   - id: long-run-untrusted-input-and-readonly-alignment
     skill: long-run

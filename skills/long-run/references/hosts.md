@@ -1,33 +1,44 @@
-# Host Entry & Engine Mechanics
+# Three-Harness Execution Guide (Codex · Claude Code · Antigravity)
 
-Official mechanics verified 2026-12-20 (items marked *paraphrased* come from source/docs inspection — verify before relying on exact constants). Read only the section for the user's target engine.
+Verified 2026-12-21 against live CLIs (`codex`, `claude`, `agy`) and official docs (items marked *paraphrased* come from source/docs inspection — verify before relying on exact constants). Read the comparison table and the target engine's section before emitting a launch block.
 
-## Universal Setup
+## Quick Comparison Matrix
 
-- **Start in a fresh thread.** Write prior decisions, reasons, and ruled-out paths into project docs first; never attach `/goal` onto a thread already carrying hundreds of turns.
-- **One mission per thread / worktree.** Never let two autonomous sessions edit the same files concurrently.
-- **Permissions stay unchanged.** Enabling Persistent or `/goal` does not alter approval policies; unattended runs need matching permissions configured beforehand.
+| Dimension | Codex (`Persistent` / `/goal`) | Claude Code (`/goal`) | Antigravity (`/goal`) |
+| --- | --- | --- | --- |
+| **Interactive launch** | Select **Persistent** and paste brief, or `/goal <brief>` | Full brief at top of progress file; `/goal <short condition>` | `/goal <brief>` (optionally `/plan` or `/grill-me` first) |
+| **Completion judge** | Audits every stated obligation against authoritative evidence; `blocked` after 3 identical failed turns; never self-pauses | Lightweight judge reads **dialogue content only** (cannot call tools or read files); pauses while bg tasks run (re-checks at 30m) | Stop hook intercepts finish, re-injects elapsed time, continuation count, and **original prompt**; requires deliverables matched to real output |
+| **Unattended permissions** | Configure approval/sandbox before launch (`/goal` does not alter policy) | Run in `auto` permission mode (`/goal` does not alter policy) | Use `auto` mode (personal accounts w/ local sandbox) or pre-approved `/permissions` rules |
+| **Hard limits** | 24h wall-clock (waits count; compaction does not reset clock); *paraphrased:* ~4,000-char goal text cap | 4,000-char `/goal` condition cap; optional `or stop after N turns` | No turn cap; re-injecting long prompts every turn wastes context — keep brief extra tight |
+| **Compaction recovery** | Progress file + ASCII map at top | Progress file + ASCII map (optional `SessionStart` hook `matcher: compact`); *paraphrased:* skills keep first ~5k tokens | Progress file + ASCII map doubles as the stop-hook deliverable ledger |
+| **Headless CLI execution** | `codex exec` (**defaults to `read-only`**; needs `-s workspace-write` + `--worktree` to edit) | `claude -p` (**defaults to `manual`**, denies unapproved tools; needs `--permission-mode` / `--allowedTools`; supports `--bg`) | `agy -p` (**defaults to `request-review`**; needs `--mode auto` or `--settings` allow-rules + `--sandbox`) |
 
-## Codex (Persistent or `/goal`)
+## Universal Pre-Flight Rules
 
-- **Entry:** On supported models, selecting **Persistent** in the UI or running `/goal <brief>` enables Persistent mode — paste the brief directly in Persistent, or prefix `/goal ` otherwise (pick one; do not describe the mode inside the brief). Use `/plan` first if the direction is unclear.
-- **Fallback `/goal`:** If Persistent is unavailable and legacy `/goal` runs without native time limits, keep wall-clock time limits and wrap-up buffers inside the brief and progress file.
-- **Audit mechanics:** Continuation audits each stated obligation against authoritative evidence (weak/indirect evidence counts as incomplete), marks `blocked` only after 3 consecutive turns on the same blocker, and does not self-pause. Keep the brief focused strictly on end-states, decisions, and frozen contracts; put long rationale in linked project docs.
-- **Limits & steering:** Single Persistent run caps at 24h (queueing and tool waits count; compaction does not reset the 24h clock). *Paraphrased:* goal text limit is ~4,000 chars — keep the brief under ~2,000 Chinese chars / ~900 English words. Strong models take defensive stop clauses literally; avoid *"stop after v1 for review"* when you want autonomous continuation, and state clearly what to explore next and where to wrap up.
+- **Always start in a fresh thread.** Write settled decisions, reasons, and ruled-out paths to project docs first; never attach `/goal` onto a thread already carrying hundreds of turns.
+- **One mission per git worktree.** Never let two autonomous sessions (or cross-CLI workers) edit the same worktree concurrently.
+- **Configure permissions before walking away.** Enabling Persistent or `/goal` never upgrades approval or sandbox policies on any of the three harnesses.
 
-## Claude Code (`/goal`)
+## Codex (`Persistent` / `/goal` & `codex exec`)
 
-- **Entry & stop judge:** After each turn, a lightweight judge model checks whether the `/goal` condition is satisfied using **dialogue content only** (it cannot call tools or read files). Conditions cap at 4,000 chars and work best with three items: measurable end-state, proof posted in chat, and what must not be changed (plus optional `or stop after N turns`). Background tasks pause evaluation and trigger a check after 30 minutes of waiting. Use `auto` permission mode for unattended runs.
-- **Usage pattern:** Place the full long-run brief at the top of the progress file and keep `/goal` itself a compact judgeable condition pointing to that file:
+- **Entry:** On supported models, select **Persistent** in the UI and paste the brief directly, or prefix `/goal ` otherwise (pick one; never describe the mode inside the brief). Use `/plan` first if direction is unclear.
+- **Fallback `/goal`:** If Persistent is unavailable and legacy `/goal` runs without native wall-clock limits, keep the wall-clock deadline and wrap-up buffer inside the brief and progress file.
+- **Prompt discipline:** Every obligation in the goal text is audited strictly against real evidence (weak/indirect proof counts as incomplete). Strong models also take defensive stop clauses literally — never write *"stop after v1 for review"* when you want autonomous iteration; state what to optimize next and where to wrap up.
+- **Non-interactive CLI (`codex exec`):** Defaults to `-s read-only` and no network. For read-only review use `-s read-only`; for delegated writes pass `-s workspace-write --approve-for-me --worktree` (note `.git/` stays read-only). See [cross-review.md](cross-review.md).
+
+## Claude Code (`/goal` & `claude -p`)
+
+- **Judge constraint:** Because the stop judge sees **chat messages only**, never leave the only proof on disk — require posting the final ASCII delivery map with evidence paths in chat.
+- **Recommended launch pattern:** Put the full brief + initial ASCII map at the top of `<progress-file>` and launch `/goal` with a compact judgeable condition that explicitly surfaces the map, final decision, and peer-review status in chat (note: the stop judge cannot query wall-clock time on its own, so the executor must still check clock deadlines and bound subprocesses itself):
 
   ```text
-  /goal Follow the long-run brief at the top of <progress-file> until you post the final ASCII delivery map in chat with evidence paths for every deliverable — or until <HH:MM timezone>, posting the current map and open items. Do not violate any frozen contract in the brief.
+  /goal Follow the brief at the top of <progress-file> until you post in chat the final ASCII delivery map with verified evidence paths, the heterogeneous cross-review outcome, and the final GO/NO-GO call — or until <HH:MM timezone>, posting the current map and open items. Do not violate any frozen contract in the brief.
   ```
 
-- **Recovery:** The progress file + ASCII map is the sole recovery point across compaction (an optional `SessionStart` hook with `matcher: compact` can re-inject its path). *Paraphrased:* loaded skills keep only their first ~5,000 tokens after compaction.
+- **Unattended mode & CLI (`claude -p`):** Use `auto` permission mode for unattended `/goal`. In non-interactive `claude -p`, unapproved tools are auto-denied unless granted via `--permission-mode` (`dontAsk`, `acceptEdits`, `auto`) and/or `--allowedTools`. Long delegated CLI runs support `--bg` (inspect via `claude logs <id>` / `claude stop <id>`). See [cross-review.md](cross-review.md).
 
-## Antigravity (`/goal`)
+## Antigravity (`/goal` & `agy -p`)
 
-- **Entry & stop hook:** When the agent attempts to finish, the stop hook intercepts and re-injects elapsed time, continuation count, and the original prompt, requiring deliverables matched against real outputs (the progress file's ASCII delivery map doubles as this ledger). No turn cap.
-- **Usage pattern:** Align direction first with `/plan` or `/grill-me`, then start a fresh thread with `/goal <brief>`. Because the original prompt is re-injected on every continuation, keep it concise and store long rationale in project docs. Optionally pair with `/schedule` for periodic status updates.
-- **Model routing:** If splitting routine execution vs. verification across model tiers or Swarm roles, state the division in one plain sentence and query `agy models` live rather than hardcoding model identifiers.
+- **Entry:** Align direction first with `/plan` or `/grill-me`, then start a fresh thread with `/goal <brief>`. Because the stop hook re-injects your original prompt on every continuation, keep the brief especially lean and store background rationale in project docs. Optionally pair with `/schedule` for periodic status updates.
+- **Model & Swarm routing:** If splitting routine execution vs. verification across model tiers or Swarm roles, state the division in one plain sentence and query `agy models` live rather than hardcoding model IDs.
+- **Headless CLI (`agy -p`):** Defaults to `request-review` (commands/writes fail or block without pre-approval). `--mode auto` auto-approves safe workspace edits/commands only on personal accounts with the local terminal sandbox; on workspace/enterprise accounts or read-only checks, pass explicit `--settings '{"permissions":{"allow":[...]}}'` rules and `--sandbox`. See [cross-review.md](cross-review.md).

@@ -11,7 +11,7 @@
 When you launch a 12–24 hour autonomous run, two opposite failures wreck the night: vague wishes cause hours of aimless drift, while rigid step-by-step plans turn strong reasoning models into checklist-gamers that stop early, ignore better paths, or leave GPUs sitting idle behind tiny self-imposed caps. **Long Run (`long-run`)** is a zero-dependency agent skill (`SKILL.md`) that turns overnight delegation into a crisp two-step workflow:
 
 1. **Read-only alignment first:** anchors the run on one clear contribution slot in plain community terms, shows real compute pool capacity alongside realistic cost estimates before asking how to authorize GPUs, and surfaces the 2–3 unresolved decisions in one message.
-2. **Concise, high-freedom delegation (`~20–30 lines`):** hands the executor end-states (not code recipes), 2–3 true frozen contracts with *why*, authority to challenge and overturn old premises with primary evidence, a one-screen ASCII delivery map, and a blind heterogeneous read-only check before major locks or final verdicts.
+2. **Zero-duplication, high-freedom delegation (`~15–25 lines`):** hands the executor one-line goal & core bet, 2–3 true frozen contracts with *why*, authority to challenge old premises with primary evidence, a single compact ASCII delivery map (never duplicated in prose), and clean three-harness execution, blind heterogeneous cross-review, and isolated cross-CLI delegation.
 
 ## 30-Second Quick Start
 
@@ -68,16 +68,17 @@ Phase 1 stays strictly read-only — organizing deliverables by contribution in 
 - **Open exploration, not step checklists:** Host `/goal` and Persistent loops audit every line written in the prompt. `long-run` delegates end-states and treats specific datasets or recipes as initial hypotheses the executor can replace with primary evidence — keeping frozen contracts down to 2–3 true scientific or safety boundaries.
 - **First principles & single contribution slot:** Separates the **one slot** carrying real innovation (*interface/harness, core method, training/optimization, or benchmark/data*) from mature public foundations reused everywhere else — zero opaque internal codes (`D1`, `L1'''`) or invented jargon.
 - **Honest compute alignment:** Separates actual pool capacity (`N GPUs × window`) from unit-cost estimates and never silently turns a tight minimum estimate into a small hard GPU-hour cap.
-- **Blind heterogeneous verification:** Pairs with an independent read-only model/CLI (`Codex` / `Claude Code` / `Antigravity`, see [`references/cross-review.md`](skills/long-run/references/cross-review.md)) before locking major routes or issuing final GO/NO-GO verdicts.
+- **Zero duplication & zero drafter boilerplate:** Deliverables live once in the compact ASCII map, detailed catalogs live in linked project docs, and CLI flags live in [`references/cross-review.md`](skills/long-run/references/cross-review.md) — never repeated twice or padded with generic prompt sermons.
+- **Three-harness execution & cross-CLI protocol:** Separates interactive `/goal` & Persistent host mechanics ([`references/hosts.md`](skills/long-run/references/hosts.md)) from cross-CLI **blind read-only review** vs. **isolated worktree delegated execution** across `Claude Code`, `Codex`, and `Antigravity` ([`references/cross-review.md`](skills/long-run/references/cross-review.md)).
 
 ## Two Modes & Three Host Engines
 
 | Built-in Reference | When It Loads |
 | --- | --- |
-| [`skills/long-run/SKILL.md`](skills/long-run/SKILL.md) | Always — mainline delivery briefs, read-only alignment, compute transparency, one-screen ASCII delivery map, and post-run debriefs (~1,250 words). |
-| [`references/exploratory-runs.md`](skills/long-run/references/exploratory-runs.md) | Open-theme / exploratory runs — first-principles value anchor, mining local knowledge bases for non-obvious cross-domain mechanisms, pre-registered small discriminating experiments, and cycle-by-cycle map updates. |
-| [`references/hosts.md`](skills/long-run/references/hosts.md) | Target-engine mechanics — **Codex** (Persistent / `/goal` continuation audit), **Claude Code** (`/goal` dialogue-only stop judge), and **Antigravity** (`/goal` stop hook & `/schedule`). |
-| [`references/cross-review.md`](skills/long-run/references/cross-review.md) | Blind read-only heterogeneous CLI protocol (neutral paths only, bounded timeout, subscription auth). |
+| [`skills/long-run/SKILL.md`](skills/long-run/SKILL.md) | Always — mainline delivery briefs, read-only alignment, compute transparency, zero-duplication brief + compact ASCII delivery map, and post-run debriefs (~1,100 words). |
+| [`references/exploratory-runs.md`](skills/long-run/references/exploratory-runs.md) | Open-theme / exploratory runs — concrete value anchor, mining local notes for cross-domain mechanisms, pre-registered small discriminating experiments, and cycle-by-cycle map updates. |
+| [`references/hosts.md`](skills/long-run/references/hosts.md) | Three-harness execution matrix — **Codex** (Persistent / `/goal` + `codex exec`), **Claude Code** (`/goal` dialogue-only judge + `claude -p`), and **Antigravity** (`/goal` stop hook + `agy -p`), including unattended permissions and compaction recovery. |
+| [`references/cross-review.md`](skills/long-run/references/cross-review.md) | Cross-CLI protocol across `Claude Code`, `Codex`, and `Antigravity` — heterogeneous pairing matrix, **blind read-only cross-review**, and **isolated worktree delegated execution** with verified CLI templates. |
 
 ## Companion Suite
 
