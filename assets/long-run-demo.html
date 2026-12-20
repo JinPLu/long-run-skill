@@ -1,0 +1,261 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Long Run — Autonomous Mission Brief Demo</title>
+<style>
+  :root {
+    --paper: #F6F0E2;
+    --term-bg: #17181C;
+    --term-bar: #22242A;
+    --term-code: #101114;
+    --term-border: #32353E;
+    --ink: #ECE9E1;
+    --muted: #9B988E;
+    --dim: #6E6C64;
+    --amber: #F0A83C;
+    --teal: #5CC2CE;
+    --green: #73C991;
+    --rule: #2A2D35;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; background: var(--paper); }
+  body {
+    padding: 26px 30px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+    background-image: radial-gradient(rgba(120,100,60,.07) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .window {
+    background: var(--term-bg);
+    border: 1.5px solid var(--term-border);
+    border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(24, 22, 18, 0.22);
+    overflow: hidden;
+    color: var(--ink);
+  }
+  .titlebar {
+    background: var(--term-bar);
+    border-bottom: 1px solid var(--term-border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.r { background: #FF5F56; }
+  .dot.y { background: #FFBD2E; }
+  .dot.g { background: #27C93F; }
+  .title {
+    margin-left: 10px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .badge {
+    margin-left: auto;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--green);
+    background: rgba(115, 201, 145, 0.12);
+    border: 1px solid rgba(115, 201, 145, 0.35);
+    padding: 2px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .content { padding: 18px 24px 22px; display: flex; flex-direction: column; gap: 13px; }
+  .prompt-box {
+    background: rgba(255,255,255,0.035);
+    border: 1px solid var(--term-border);
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    color: #FFFFFF;
+    display: flex;
+    gap: 9px;
+    align-items: baseline;
+  }
+  .prompt-box .chev { color: var(--amber); font-weight: 700; }
+  .prompt-box .cmd { color: var(--teal); font-weight: 600; }
+  .trace {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12.4px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 2px;
+  }
+  .trace .ok { color: var(--green); }
+  .sec { display: flex; flex-direction: column; gap: 7px; border-top: 1px solid var(--rule); padding-top: 11px; }
+  .sec:first-of-type { border-top: none; padding-top: 2px; }
+  h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: 0.2px;
+  }
+  p, li {
+    font-size: 13.7px;
+    line-height: 1.52;
+    color: var(--ink);
+  }
+  body.zh p, body.zh li { font-size: 14px; line-height: 1.58; }
+  code {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12.4px;
+    background: rgba(255,255,255,0.07);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #F4EFE6;
+  }
+  b, strong { color: #FFFFFF; font-weight: 650; }
+  .tag-core {
+    display: inline-block;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--amber);
+    background: rgba(240, 168, 60, 0.14);
+    border: 1px solid rgba(240, 168, 60, 0.35);
+    padding: 0px 6px;
+    border-radius: 4px;
+    margin-right: 6px;
+  }
+  .tag-reuse {
+    display: inline-block;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--teal);
+    background: rgba(92, 194, 206, 0.12);
+    border: 1px solid rgba(92, 194, 206, 0.32);
+    padding: 0px 6px;
+    border-radius: 4px;
+    margin-right: 6px;
+  }
+  pre.snap {
+    background: var(--term-code);
+    border: 1px solid var(--term-border);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-family: Menlo, "SF Mono", Monaco, "PingFang SC", monospace;
+    font-size: 12.3px;
+    line-height: 1.52;
+    color: #E5E2D9;
+    white-space: pre;
+    overflow: hidden;
+  }
+  body.zh pre.snap { font-size: 12.7px; line-height: 1.58; }
+  pre.snap .hdr { color: var(--teal); font-weight: 600; }
+  pre.snap .sep { color: var(--dim); }
+  pre.snap .k { color: var(--amber); font-weight: 600; }
+  pre.snap .ok { color: var(--green); }
+  ul.bullets { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+  ul.bullets li { font-size: 13.4px; line-height: 1.48; }
+  body.zh ul.bullets li { font-size: 13.7px; line-height: 1.55; }
+  .note { font-size: 12.6px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="titlebar">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="title" id="win-title"></span>
+    <span class="badge" id="win-badge"></span>
+  </div>
+  <div class="content" id="root"></div>
+</div>
+
+<script>
+const DATA = {
+  en: {
+    winTitle: "agent session — long-run (Phase 1 · Read-Only Alignment)",
+    winBadge: "Codex · Claude /goal · Antigravity /goal",
+    cmd: "/long-run",
+    arg: "Draft a 16h overnight brief to improve our 9B code-repair agent on SWE-bench Verified (owned 8x A800 pool)",
+    trace: "Read-only alignment · checked AGENTS.md, decision docs & live 8x A800 pool (8/8 free · 128 GPU-h capacity over 16h)",
+    sections: `
+      <div class="sec">
+        <h2>1. What you will hold at the end (organized by contribution, plain terms)</h2>
+        <p>Goal: test whether execution-feedback post-training lets a single-GPU <code>9B</code> repair model beat zero-training multi-sample search on both resolve rate and GPU-seconds per fix on <code>SWE-bench Verified</code>.</p>
+        <ul class="bullets">
+          <li><span class="tag-core">CORE BET</span><b>Multi-turn test-feedback RL weights &amp; clean ablation:</b> <code>Base 9B + SFT</code> vs. <code>+ Multi-Turn Test-Feedback GRPO</code> under equal compute (starting hypothesis — executor may swap the RL recipe if primary evidence favors a stronger frontier alternative).</li>
+          <li><span class="tag-reuse">REUSED</span><b>Evaluation harness &amp; public training split:</b> Official Dockerized <code>SWE-bench Verified</code> harness (test split strictly isolated) + public post-cutoff repair trajectories; zero custom benchmark invention.</li>
+          <li><span class="tag-reuse">REUSED</span><b>Main comparison table &amp; blind review:</b> Full-denominator resolve rate, single-request latency, and GPU-sec/fix vs. zero-training search &amp; 32B baseline — plus a blind read-only <code>Claude Code</code> audit over raw logs before final verdict.</li>
+        </ul>
+        <p class="note"><b>Not delivered this round:</b> Human PR review scores. <b>Fallback if core bet loses:</b> Verified failure breakdown showing where zero-training search still dominates, plus the next cleanest fork.</p>
+      </div>
+      <div class="sec">
+        <h2>2. Initial ASCII delivery map (live recovery point &amp; morning sign-off ledger)</h2>
+<pre class="snap"><span class="hdr">Long-Run Map · SWE-bench Verified 9B Repair · INIT (16h window)</span>
+<span class="sep">──────────────────────────────────────────────────────────────────────────────────────────</span>
+<span class="k">Core Bet   </span> | [ ] Multi-turn test-feedback RL weights + ablation vs. SFT           (pending)
+<span class="k">Foundations</span> | [ ] Official SWE-bench harness + zero-leakage public train split     (pending)
+<span class="k">Main Table </span> | [ ] Full-denominator pass rate, latency &amp; GPU-sec/fix vs. baselines  (pending)
+<span class="k">Blind Audit</span> | [ ] Independent read-only CLI check on raw logs &amp; final verdict      (pending)
+<span class="k">Decide     </span> | Does execution-feedback post-training beat zero-training search at equal cost?
+<span class="k">Compute    </span> | <span class="ok">Owned 8x A800 pool (128 GPU-h window capacity · est. ~42-55 GPU-h) · 0 paid API</span></pre>
+      </div>
+      <div class="sec">
+        <h2>3. Confirm 2 decisions before I draft the 25-line brief</h2>
+        <ul class="bullets">
+          <li><b>Compute authorization (pool capacity <code>128 GPU-h</code> vs. estimated need <code>~42–55 GPU-h</code>):</b> Recommend <b>open use of all 8x A800 across the 16h window</b> (parallel ablations + automatic release on idle/crash loops, no artificially small GPU-hour cap); or tell me if you prefer a generous cap (e.g., <code>96 GPU-h</code>).</li>
+          <li><b>Target engine &amp; frozen contracts:</b> Draft for <b>Codex Persistent</b> (paste directly into a fresh thread; 3 true contracts only: test-split isolation, single-GPU deployment budget, zero paid APIs — everything else open to the executor)?</li>
+        </ul>
+      </div>
+    `
+  },
+  zh: {
+    winTitle: "agent session — long-run（第 1 步 · 只读对齐）",
+    winBadge: "Codex · Claude /goal · Antigravity /goal",
+    cmd: "/long-run",
+    arg: "帮我起草今晚 16 小时过夜长跑委托书，提升 9B 代码修复模型在 SWE-bench Verified 上的通过率与单价（自有 8×A800 卡池）",
+    trace: "只读对齐 · 已核 AGENTS.md、历史决策文档与实时卡池（8/8 空闲 · 16h 窗口总容量 128 卡时）",
+    sections: `
+      <div class="sec">
+        <h2>1. 跑完手里会多出什么？（按贡献层讲大白话，零内部暗号）</h2>
+        <p>核心目标：检验“基于测试执行反馈的多轮后训练”能否让单卡可部署的 <code>9B</code> 修复模型，在 <code>SWE-bench Verified</code> 的真实通过率与每道题算力成本上同时跑赢无训练多次采样搜索。</p>
+        <ul class="bullets">
+          <li><span class="tag-core">唯一核心创新</span><b>多轮测试反馈强化学习权重与同预算消融：</b>对比 <code>9B 基模 + 监督微调</code> 与 <code>+ 多轮执行反馈强化学习</code>（仅作起点设想，若一手证据指向更优前沿方案，执行模型可带证据替换）。</li>
+          <li><span class="tag-reuse">直接复用底座</span><b>官方评测沙盒与公开训练集：</b>完全沿用官方 Docker 化 <code>SWE-bench Verified</code> 评测器（严格隔离留出测试集）与公开仓库修复轨迹，不自造新基准。</li>
+          <li><span class="tag-reuse">直接复用对比</span><b>全分母主表与盲测异构复核：</b>统一汇报完整分母解决率、单次等待秒数与每题 GPU 卡秒，对比无训练搜索与 32B 基线；终裁前由 <code>Claude Code</code> 只读直查原始日志找最强反例。</li>
+        </ul>
+        <p class="note"><b>本轮拿不到：</b>人工代码评审打分。<b>主路线走不通时的保底：</b>交出无训练搜索胜出的真实失败归因表与下一步清晰分岔，绝不硬凑假增益。</p>
+      </div>
+      <div class="sec">
+        <h2>2. 大白话版开跑验收图（运行中实时更新，明早直接按这张图交账）</h2>
+<pre class="snap"><span class="hdr">长跑验收地图 · SWE-bench Verified 9B 代码修复 · 初始状态（16h 窗口）</span>
+<span class="sep">──────────────────────────────────────────────────────────────────────────────</span>
+<span class="k">唯一核心创新</span> | [ ] 未开始 · 多轮测试反馈强化学习权重 + 同预算监督微调消融表
+<span class="k">复用底座基建</span> | [ ] 未开始 · 官方 SWE-bench 评测沙盒 + 零泄漏公开修复训练集
+<span class="k">公开榜主对比</span> | [ ] 未开始 · 全分母解决率、等待延迟与每题 GPU 卡秒（对标搜索与 32B 基线）
+<span class="k">盲测异构复核</span> | [ ] 未开始 · 独立只读 CLI 直查原始日志与终裁反例审计
+<span class="k">明早请你拍板</span> | 多轮执行反馈后训练在同等成本下是否显著赢过无训练搜索，能否定型放量？
+<span class="k">算力与安全线</span> | <span class="ok">自有 8×A800 池（16h 容量 128 卡时 · 预计 ~42–55 卡时）· 零付费 API</span></pre>
+      </div>
+      <div class="sec">
+        <h2>3. 出 25 行正式委托书前，请拍板这 2 件事</h2>
+        <ul class="bullets">
+          <li><b>算力授权方式（卡池 16h 容量 <code>128 卡时</code> vs 主线预计消耗 <code>~42–55 卡时</code>）：</b>推荐<b>窗口内 8 张 A800 敞开用足</b>（并行跑消融 + 空卡/死循环自动释卡，不设人为偏小的硬卡时上限）；如需设宽松护栏（如 <code>96 卡时</code>）请直说。</li>
+          <li><b>目标引擎与极简红线：</b>是否按 <b>Codex Persistent</b> 出稿（新开干净线程直接粘贴；冻结契约只留 3 条真底线：测试集隔离、单卡部署约束、零付费 API，其余方法与优先级全放权）？</li>
+        </ul>
+      </div>
+    `
+  }
+};
+
+const lang = location.hash === "#en" ? "en" : "zh";
+const D = DATA[lang];
+document.body.classList.add(lang);
+document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+document.getElementById("win-title").textContent = D.winTitle;
+document.getElementById("win-badge").textContent = D.winBadge;
+document.getElementById("root").innerHTML = `
+  <div class="prompt-box"><span class="chev">❯</span><span><span class="cmd">${D.cmd}</span> ${D.arg}</span></div>
+  <div class="trace"><span class="ok">●</span><span>${D.trace}</span></div>
+  ${D.sections}
+`;
+</script>
+</body>
+</html>

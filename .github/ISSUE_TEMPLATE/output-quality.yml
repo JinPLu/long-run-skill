@@ -1,0 +1,39 @@
+name: Output quality
+description: Report over-prescription, jargon drift, compute-cap bugs, or engine entry issues
+title: "[Output] "
+labels:
+  - output-quality
+body:
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Issue type / 问题类型
+      options:
+        - Brief turned into a rigid step checklist / 写成施工清单、压缩开放空间
+        - Unasked tiny GPU cap or passive throttling / 擅自设小卡时上限或诱导空卡
+        - Jargon or internal codes leaked into map/brief / 出现自造名词或内部编号
+        - Host entry mismatch (Codex / Claude Code / Antigravity) / 引擎入口用法偏差
+        - Missing pre-run alignment or weak deliverables map / 未对齐关键决策或地图不清晰
+        - Other / 其他
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Sanitized prompt & context / 脱敏后的请求与背景
+      description: Remove unpublished manuscripts, private logs, keys, or personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Observed vs. expected / 实际输出与期望
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check / 隐私确认
+      options:
+        - label: I removed unpublished research, private paths, credentials, and personal info.
+          required: true

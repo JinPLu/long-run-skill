@@ -1,0 +1,4 @@
+interface:
+  display_name: "Long Run"
+  short_description: "Draft plain, mainline-anchored autonomous long-run briefs"
+  default_prompt: "Use $long-run to inspect project decision docs and live compute capacity, align deliverables by core contribution in plain community terms, confirm compute authorization, and draft a high-freedom long-run brief."
