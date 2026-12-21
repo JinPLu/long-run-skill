@@ -73,7 +73,7 @@ def validate_skill() -> list[str]:
                 errors.append(f"{md.relative_to(ROOT)}: broken relative link {target!r}")
 
     # No per-skill README or changelog
-    for bad in ("README.md", "README_ZH.md", "CHANGELOG.md"):
+    for bad in ("README.md", "README_ZH.md", "CHANGELOG.md", "CHANGELOG_ZH.md"):
         if (SKILL_DIR / bad).exists():
             errors.append(f"do not place {bad} inside skills/long-run/")
 

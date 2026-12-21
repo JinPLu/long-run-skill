@@ -2,6 +2,7 @@
 
 **English** | [简体中文](README_ZH.md)
 
+[![Release](https://img.shields.io/badge/Release-v1.1.0-111827)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-16A34A)](#30-second-quick-start)
 [![Works With](https://img.shields.io/badge/Works%20with-Codex%20Persistent%20%C2%B7%20Claude%20Code%20%2Fgoal%20%C2%B7%20Antigravity%20%2Fgoal-2563EB)](#30-second-quick-start)
@@ -87,4 +88,4 @@ Pairs naturally with [**Clear-Eyed Skills**](https://github.com/JinPLu/clear-eye
 
 ## Development & License
 
-Run `python3 scripts/check_repo.py` and `git diff --check` to validate metadata, relative links, [`evals/cases.yaml`](evals/cases.yaml), and open-source privacy hygiene. Showcase graphics render from [`assets/long-run-demo.html`](assets/long-run-demo.html) (`#en` for English). See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), and [MIT License](LICENSE).
+Run `python3 scripts/check_repo.py` and `git diff --check` to validate metadata, relative links, [`evals/cases.yaml`](evals/cases.yaml), and open-source privacy hygiene. Showcase graphics render from [`assets/long-run-demo.html`](assets/long-run-demo.html) (`#en` for English). See [`CHANGELOG.md`](CHANGELOG.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), and [MIT License](LICENSE).

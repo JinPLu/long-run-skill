@@ -2,6 +2,7 @@
 
 [English](README.md) | **简体中文**
 
+[![版本](https://img.shields.io/badge/版本-v1.1.0-111827)](CHANGELOG_ZH.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![零依赖](https://img.shields.io/badge/依赖-零第三方依赖-16A34A)](#30-秒上手)
 [![支持引擎](https://img.shields.io/badge/支持引擎-Codex%20Persistent%20%C2%B7%20Claude%20Code%20%2Fgoal%20%C2%B7%20Antigravity%20%2Fgoal-2563EB)](#30-秒上手)
@@ -87,4 +88,4 @@ cp -R long-run-skill/skills/long-run /path/to/skills/
 
 ## 开发维护与许可
 
-运行 `python3 scripts/check_repo.py` 与 `git diff --check` 校验元数据、相对链接、[`evals/cases.yaml`](evals/cases.yaml) 与开源脱敏卫生。实机配图由 [`assets/long-run-demo.html`](assets/long-run-demo.html) 渲染（加 `#en` 切换英文版）。详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)、[`SECURITY.md`](SECURITY.md) 与 [MIT License](LICENSE)。
+运行 `python3 scripts/check_repo.py` 与 `git diff --check` 校验元数据、相对链接、[`evals/cases.yaml`](evals/cases.yaml) 与开源脱敏卫生。实机配图由 [`assets/long-run-demo.html`](assets/long-run-demo.html) 渲染（加 `#en` 切换英文版）。详见 [更新日志](CHANGELOG_ZH.md)、[`CONTRIBUTING.md`](CONTRIBUTING.md)、[`SECURITY.md`](SECURITY.md) 与 [MIT License](LICENSE)。
