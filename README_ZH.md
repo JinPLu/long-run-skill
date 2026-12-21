@@ -4,17 +4,22 @@
 
 [![版本](https://img.shields.io/badge/版本-v1.1.0-111827)](CHANGELOG_ZH.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![零依赖](https://img.shields.io/badge/依赖-零第三方依赖-16A34A)](#30-秒上手)
-[![支持引擎](https://img.shields.io/badge/支持引擎-Codex%20Persistent%20%C2%B7%20Claude%20Code%20%2Fgoal%20%C2%B7%20Antigravity%20%2Fgoal-2563EB)](#30-秒上手)
+[![零依赖](https://img.shields.io/badge/依赖-零第三方依赖-16A34A)](#快速开始)
+[![支持平台](https://img.shields.io/badge/支持平台-Codex%20%C2%B7%20Claude%20Code%20%C2%B7%20Antigravity-2563EB)](#快速开始)
 
-**别再用 200 行施工清单把过夜 Agent 绑死。交代终态、真红线与放权理由，睡醒直接按一屏 ASCII 地图验收。**
+**把 8–24 小时的过夜编程与科研任务放心交给 AI Agent——不用写几百行施工单，也不怕白烧算力或睡醒看到跑偏的结果。**
 
-挂一轮 12–24 小时的无人值守长跑，最容易踩进两种极端：只丢一句空泛愿望，模型跑偏十几个小时；写成细密的施工工单，强模型又会被宿主的逐条审计绑死成“清单适配器”，既不敢质疑旧前提，还常因偏小的硬卡时上限把整排 GPU 晾着空转。**Long Run（`long-run`）** 是一个零依赖的 Agent 技能（`SKILL.md`），把长跑委托收束成清晰的两步：
+让 Agent 过夜干活，最怕踩进两个极端：只给一句模糊愿望，模型容易跑偏十几小时；写满死板步骤清单，又会把强模型绑成只会逐项打卡的执行器，既不敢推翻错前提，也看不到更好的解法。**Long Run（`long-run`）** 是一个零依赖的轻量 Agent 技能，支持 **Codex**、**Claude Code** 与 **Antigravity**：开跑前先帮你一次对齐目标和算力，再生成精炼、高自由度的过夜委托书和一屏晨间验收地图。
 
-1. **先只读对齐，问清再出稿：** 用社区通用大白话按「核心创新槽位 vs 复用底座」讲清跑完手里多出什么；把真实卡池容量与单价估算并排摆出来由你定算力授权（绝不擅自画小上限）；把 2–3 个真正决定成败的未决项一次问清。
-2. **抗压缩失忆的高自由度委托（约 18–25 行）：** 专为每 35–45 分钟压缩重醒一次的 Native/Refreshed Agent 设计——钉住一句话主线与不可降维的能力底线、朴素强对手先行与显式止损覆写令、2–3 条真冻结契约（含独立 `exp/<run-id>` 分支防污染）、抗失忆精简 ASCII 看板，以及**带原始目标书、直读完整活工作树、可见落盘且具止损否决权的跨端审查**。
+## 它能帮你解决什么？
 
-## 30 秒上手
+- **开跑前先对齐目标与算力账本：** 用大白话理清“跑完手里要拿到什么”，并把真实卡池容量与预计耗时并排摆清，避免白烧整晚算力或被莫名其妙的小上限卡住。
+- **给足自由度，不把强模型绑死：** 用简短的终态目标和少数真红线替代冗长清单，让模型敢于质疑旧设想，凭实验数据自己走出更优路线。
+- **连跑十几个小时也不失忆、不走偏：** 防止 Agent 多次上下文压缩后偷偷把真任务降级成简单玩具；要求尽早跑通简单强基线、走不通果断止损转向，且所有探索留在独立分支，绝不污染 `main`。
+- **真正拦得住跑偏的跨模型互审：** 支持让 Claude Code、Codex、Antigravity 对照你的原始目标通读全仓互审，挡住“自圆其说”的结论；也能把子任务隔离委派给另一个模型安全执行。
+- **睡醒几秒验收的一屏 ASCII 地图：** 进展、关键结论、资源消耗和待你拍板的事项浓缩在一张纯文本视图里，明早打开一眼看全。
+
+## 快速开始
 
 克隆仓库并一键安装到本机已检测到的 Agent 平台（支持 `Claude Code`、`Codex`、`Cursor`、`Antigravity`、`GitHub Copilot`、`Gemini CLI`、`OpenCode`、`Hermes`、`Kiro`）：
 
@@ -24,7 +29,7 @@ python3 long-run-skill/scripts/install_skills.py
 ```
 
 <details>
-<summary>更多安装方式（预览目录、自动同步软链接、指定自定义目录或无 Python 直接复制）</summary>
+<summary>更多安装方式（预览安装目录、自动同步软链接、指定目录或无 Python 直接复制）</summary>
 
 ```sh
 # 预览本机检测到的技能目录
@@ -40,52 +45,39 @@ cp -R long-run-skill/skills/long-run /path/to/skills/
 
 </details>
 
-起草或复盘长任务时显式调用即可（Claude Code / Antigravity / Cursor 中用 `/long-run`；Codex 中用 `$long-run`）：
+准备起草或复盘长任务时直接调用即可（Claude Code / Antigravity / Cursor 中用 `/long-run`；Codex 中用 `$long-run`）：
 
 ```text
-# 主线推进型长跑（方向已定，过夜自主执行）
-/long-run 帮我起草今晚 16 小时 Codex Persistent 长跑委托书，提升 9B 代码修复模型在 SWE-bench Verified 上的通过率与单价
+# 方向已定，安排过夜推进
+/long-run 帮我起草今晚 16 小时 Codex 长跑委托书，提升 9B 代码修复模型在 SWE-bench Verified 上的通过率与单价
 
-# 探索定题型长跑（主题未定，翻本地调研笔记 + 跑判别性小实验敲定方向）
-/long-run 帮我起草一个 6 小时探索型长跑，结合仓内 research_notes/ 从第一性原理验证两条候选 insight 并定题
+# 方向未定，做一轮开放式探索定题
+/long-run 帮我起草一个 6 小时探索型长跑，结合仓内 research_notes/ 验证两条候选思路并敲定方向
 
-# 长跑结束复盘（定位跑偏出在委托书、项目文档还是执行本身）
-/long-run 复盘昨晚的进度文件与交付地图，判断中途跑偏到底缺在哪里
+# 跑完复盘，定位跑偏原因
+/long-run 复盘昨晚的进度文件，帮我判断问题出在委托书、项目文档还是执行本身
 ```
 
----
+## 效果预览
 
-## 实机效果
+第 1 步只读不改文件：用大白话列清跑完拿到什么、预览明早验收用的一屏 ASCII 地图，并把卡池容量与预计消耗并排摆出，你回复一次就能拍板开跑。
 
-第 1 步严格只读：用社区通用大白话按贡献层讲清跑完拿到什么、画出明早验收用的同一张一屏 ASCII 地图，并把卡池容量与预计消耗并排摆出交由你拍板算力授权：
+![Long Run 对齐与一屏 ASCII 验收地图示例](assets/long-run-demo-zh.png)
 
-![Long Run 长跑对齐与一屏 ASCII 验收地图示例](assets/long-run-demo-zh.png)
+## 内置场景支持
 
----
-
-## 五条核心设计思想
-
-- **给原因，不堆禁令：** 历次长跑跑偏多半来自“只有结论、没有原因”；讲清理由后强模型自己就能推出边界，不用靠密密麻麻的规则兜底。
-- **给开放空间，不写施工清单：** Codex 续跑审计、Claude Code 停机裁判与 Antigravity stop hook 会把目标书里的每一行都当硬义务。`long-run` 只交代终态，把具体方法与数据视作“可凭一手证据推翻替换的起点设想”，冻结契约严格收紧在 2–3 条真底线。
-- **第一性原理 + 单一贡献槽位：** 明确哪 1 个槽位承载真正的非显然前沿创新（接口/脚手架、核心方法、训练策略、基准与数据），其余层一律直接复用公开基准与近邻工作；全程大白话与「基模 + 改进」命名，拒绝 `D1/L1'''` 等内部暗号。
-- **算力账本透明，不擅自画小上限：** 把卡池实际容量（卡数 × 时窗与排队现状）和真实单价估算并排展示；自有/多卡池默认优先提供“窗口内敞开用足 + 空卡/死循环及时释卡”，绝不把最小估算偷偷变成偏小的硬卡时上限。
-- **方法完全开放，但严守能力底线与显式止损：** 防止压缩刷新后的 Agent 把生成式大模型/多实体公开基准静默降维成快闭环小回归头或合成模板、削弱基线观测/工具、在已证伪分支上继续沉没数小时，或把上百个探索提交直接推上 `main` / 共享开发分支。
-- **对结论盲、绝不对用户目标盲的全仓可见交叉审查：** 把 `Codex` / `Claude Code` / `Antigravity` 的宿主执行机制（[`references/hosts.md`](skills/long-run/references/hosts.md)）与**带原始目标书、直读完整活工作树、落盘可见 `reviews/` 且具 `HOLD/REJECT` 止损否决权的异构审查**及**独立工作树委派执行**（[`references/cross-review.md`](skills/long-run/references/cross-review.md)）彻底打通。
-
-## 两种模式与三大引擎按需挂载
-
-| 内置模块 | 适用场景 |
+| 内置指南 | 适用场景 |
 | --- | --- |
-| [`skills/long-run/SKILL.md`](skills/long-run/SKILL.md) | 默认加载 —— 面向压缩重醒 Agent 的委托框架、只读对齐、能力底线与显式止损、算力透明授权、去重目标书 + 抗失忆 ASCII 看板与复盘（约 1,500 词，英文指令自动跟随提问语言）。 |
-| [`references/exploratory-runs.md`](skills/long-run/references/exploratory-runs.md) | 探索定题型长跑（建议 4–8h）—— 前 30% 时窗强制广度横扫门禁、全菜单首次异构审查、归一化/跨模型不变性与朴素对手先行、触发即止损与 `exp/<run-id>` 分支隔离。 |
-| [`references/hosts.md`](skills/long-run/references/hosts.md) | 三大引擎执行速查表 —— **Codex**（Persistent `<persistent_mode>` 抗沉没与 `codex exec`）、**Claude Code**（`/goal` 仅看对话裁判与 `claude -p`）、**Antigravity**（`/goal` stop hook 与 `agy -p`）。 |
-| [`references/cross-review.md`](skills/long-run/references/cross-review.md) | 三端跨 CLI 互调协议 —— 异构配对防呆表、**带原始目标书直读全仓的可见交叉审查**（`reviews/` 留痕 + 止损否决门禁）与**独立工作树跨端委派执行**。 |
+| [主工作流](skills/long-run/SKILL.md) | 开跑前目标与算力对齐、精炼过夜委托书、晨间一屏 ASCII 验收地图与跑后复盘。 |
+| [探索定题模式](skills/long-run/references/exploratory-runs.md) | 4–8 小时开放式调研与试错：先横向对比多个方向、尽早过强基线、该转向时果断止损。 |
+| [多平台启动参考](skills/long-run/references/hosts.md) | Codex、Claude Code、Antigravity 各自长跑模式的实用启动建议与避坑要点。 |
+| [跨模型互审与协作](skills/long-run/references/cross-review.md) | 让 Claude Code、Codex、Antigravity 互相做独立复核，或把子任务隔离委派给另一个模型安全执行。 |
 
-## 姊妹项目协同闭环
+## 配套推荐
 
-与 [**Clear-Eyed Skills**](https://github.com/JinPLu/clear-eyed-skills) 天然配套，组成完整的科研与工程迭代闭环：
-`clear-eyed-reading`（祛魅读外部论文）→ `clear-eyed-deep-review`（只读审自有项目、选定下一步）→ **`long-run`**（把定好的方向或探索空间委托给 Agent 过夜长跑）。
+与 [**Clear-Eyed Skills**](https://github.com/JinPLu/clear-eyed-skills) 天然配套，组成完整的科研与工程推进闭环：
+`clear-eyed-reading`（祛魅读外部论文）→ `clear-eyed-deep-review`（审视自有项目、选定下一步）→ **`long-run`**（把定好的方向或探索任务干净地委托给 Agent 过夜执行）。
 
-## 开发维护与许可
+## 更多信息
 
-运行 `python3 scripts/check_repo.py` 与 `git diff --check` 校验元数据、相对链接、[`evals/cases.yaml`](evals/cases.yaml) 与开源脱敏卫生。实机配图由 [`assets/long-run-demo.html`](assets/long-run-demo.html) 渲染（加 `#en` 切换英文版）。详见 [更新日志](CHANGELOG_ZH.md)、[`CONTRIBUTING.md`](CONTRIBUTING.md)、[`SECURITY.md`](SECURITY.md) 与 [MIT License](LICENSE)。
+查看 [更新日志](CHANGELOG_ZH.md)、[贡献指南](CONTRIBUTING.md)、[安全说明](SECURITY.md) 与 [MIT 开源协议](LICENSE)。

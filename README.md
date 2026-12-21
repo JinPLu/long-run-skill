@@ -4,19 +4,24 @@
 
 [![Release](https://img.shields.io/badge/Release-v1.1.0-111827)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-16A34A)](#30-second-quick-start)
-[![Works With](https://img.shields.io/badge/Works%20with-Codex%20Persistent%20%C2%B7%20Claude%20Code%20%2Fgoal%20%C2%B7%20Antigravity%20%2Fgoal-2563EB)](#30-second-quick-start)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-16A34A)](#quick-start)
+[![Works With](https://img.shields.io/badge/Works%20with-Codex%20%C2%B7%20Claude%20Code%20%C2%B7%20Antigravity-2563EB)](#quick-start)
 
-**Stop writing 200-line checklists that handcuff your overnight agents. Delegate end-states, reasons, and open space — and wake up to an inspectable ASCII delivery map.**
+**Delegate 8–24 hour coding and research runs to AI agents — without 200-line checklists, wasted GPUs, or waking up to drifted work.**
 
-When you launch a 12–24 hour autonomous run, two opposite failures wreck the night: vague wishes cause hours of aimless drift, while rigid step-by-step plans turn strong reasoning models into checklist-gamers that stop early, ignore better paths, or leave GPUs sitting idle behind tiny self-imposed caps. **Long Run (`long-run`)** is a zero-dependency agent skill (`SKILL.md`) that turns overnight delegation into a crisp two-step workflow:
+Give an overnight agent a vague wish, and it drifts for hours. Hand it a rigid step-by-step script, and you turn a strong reasoning model into a box-checker that ignores better paths. **Long Run (`long-run`)** is a zero-dependency skill for **Codex**, **Claude Code**, and **Antigravity** that fixes overnight delegation in two steps: align your goal and compute budget up front, then hand off a short, high-freedom brief paired with a one-screen morning progress map.
 
-1. **Read-only alignment first:** anchors the run on one clear contribution slot in plain community terms, shows real compute pool capacity alongside realistic cost estimates before asking how to authorize GPUs, and surfaces the 2–3 unresolved decisions in one message.
-2. **Compaction-proof, high-freedom delegation (`~18–25 lines`):** built for agents that compact and wake cold every ~35–45 minutes — hands the executor one-line goal & non-downgradable capability floor, early simple-rival parity + explicit stop-loss override, 2–3 true frozen contracts (including dedicated `exp/<run-id>` branch isolation), a compact post-compaction ASCII dashboard, and **goal-aware, full-worktree cross-CLI review** (`Claude Code` / `Codex` / `Antigravity`).
+## Why Use Long Run?
 
-## 30-Second Quick Start
+- **Align before burning hours or GPUs:** Turns fuzzy ideas into clear deliverables in plain language, and puts your real compute capacity next to realistic cost estimates so you stay in control of spend.
+- **High freedom, zero micromanagement:** Replaces bloated checklists with a short brief focused on end-states and true guardrails — letting strong models challenge weak assumptions and find better paths.
+- **Stays on target all night:** Prevents agents from silently downgrading real tasks into easy toys after context resets, checks simple baselines early, cuts losing branches instead of grinding them, and keeps overnight experiments off `main`.
+- **Cross-model reviews that actually work:** Lets Claude Code, Codex, and Antigravity review each other's full repo against your original goal — catching drift early — or safely run isolated subtasks for each other.
+- **Wake up to a one-screen ASCII delivery map:** See what landed, what failed, how much compute was used, and what needs your decision in seconds.
 
-Install once into all detected local agent harnesses (`Claude Code`, `Codex`, `Cursor`, `Antigravity`, `GitHub Copilot`, `Gemini CLI`, `OpenCode`, `Hermes`, `Kiro`):
+## Quick Start
+
+Install once into all detected local agent tools (`Claude Code`, `Codex`, `Cursor`, `Antigravity`, `GitHub Copilot`, `Gemini CLI`, `OpenCode`, `Hermes`, `Kiro`):
 
 ```sh
 git clone https://github.com/JinPLu/long-run-skill.git
@@ -24,68 +29,55 @@ python3 long-run-skill/scripts/install_skills.py
 ```
 
 <details>
-<summary>Optional install modes (preview targets, auto-updating symlinks, custom directory, or no Python)</summary>
+<summary>More install options (preview targets, auto-updating symlink, custom folder, or no Python)</summary>
 
 ```sh
-# Preview detected local skill directories
+# Preview detected local skill folders
 python3 long-run-skill/scripts/install_skills.py --list
 
-# Symlink mode (auto-tracks git pull updates)
+# Symlink mode (auto-updates on git pull)
 python3 long-run-skill/scripts/install_skills.py --link
 
-# Install into a custom directory (or copy directly without Python)
+# Custom destination (or copy directly without Python)
 python3 long-run-skill/scripts/install_skills.py --dest /path/to/skills
 cp -R long-run-skill/skills/long-run /path/to/skills/
 ```
 
 </details>
 
-Invoke whenever you are preparing or debriefing a multi-hour run (`/long-run` in Claude Code / Antigravity / Cursor; `$long-run` in Codex):
+Then invoke `/long-run` (in Claude Code, Antigravity, Cursor) or `$long-run` (in Codex) whenever you plan or debrief a long run:
 
 ```text
-# Mainline delivery run (settled direction, overnight execution)
-/long-run Draft a 16h overnight Codex Persistent brief to improve our 9B repair agent on SWE-bench Verified
+# Overnight delivery (direction is clear)
+/long-run Draft a 16h overnight Codex brief to improve our 9B repair agent on SWE-bench Verified
 
-# Exploratory / theme-settling run (open insight, local notes + discriminating small experiments)
-/long-run Draft a 6h exploratory brief using our research_notes/ to test two candidate insights and settle our thesis
+# Open-ended exploration (compare ideas before committing)
+/long-run Draft a 6h exploratory brief using our research_notes/ to test two hypotheses and pick a direction
 
-# Post-run debrief (diagnose why an overnight run drifted)
+# Morning debrief (find out why a run drifted)
 /long-run Debrief last night's progress file and tell me whether the gap was the brief, project docs, or execution
 ```
 
----
-
 ## See It in Action
 
-Phase 1 stays strictly read-only — organizing deliverables by contribution in plain terms, drawing the exact one-screen ASCII map you will inspect in the morning, and putting real compute pool capacity side by side with estimated cost so you decide how freely the pool runs:
+Before running anything, Long Run stays read-only: it lays out your deliverables in plain terms, previews the exact morning ASCII map, and shows real compute capacity beside estimated cost so you can confirm in one reply.
 
 ![Long Run alignment & ASCII delivery map output](assets/long-run-demo-en.png)
 
----
+## What's Included
 
-## Core Design Principles
-
-- **Reasons over bans:** Past overnight drift comes from bare conclusions without *why*. Giving the reason lets strong models infer exact scope without accumulating defensive rules.
-- **Open exploration, not step checklists:** Host `/goal` and Persistent loops audit every line written in the prompt. `long-run` delegates end-states and treats specific datasets or recipes as initial hypotheses the executor can replace with primary evidence — keeping frozen contracts down to 2–3 true scientific or safety boundaries.
-- **First principles & single contribution slot:** Separates the **one slot** carrying real innovation (*interface/harness, core method, training/optimization, or benchmark/data*) from mature public foundations reused everywhere else — zero opaque internal codes (`D1`, `L1'''`) or invented jargon.
-- **Honest compute alignment:** Separates actual pool capacity (`N GPUs × window`) from unit-cost estimates and never silently turns a tight minimum estimate into a small hard GPU-hour cap.
-- **Open on *how*, uncompromising on the capability floor & stop-loss:** Prevents cold-start / post-compaction agents from silently shrinking generative models or multi-entity benchmarks into fast toy surrogates, starving baselines of inputs/tools, grinding falsified branches for hours, or pushing 100+ exploration commits onto `main`.
-- **Goal-aware, full-worktree cross-CLI review & isolated delegation:** Separates host `/goal` & Persistent mechanics ([`references/hosts.md`](skills/long-run/references/hosts.md)) from cross-CLI **conclusion-blind (never goal-blind) full-worktree review** — saved visibly in `reviews/` with binding `HOLD/REJECT` stop-loss gates — and **isolated worktree delegated execution** across `Claude Code`, `Codex`, and `Antigravity` ([`references/cross-review.md`](skills/long-run/references/cross-review.md)).
-
-## Two Modes & Three Host Engines
-
-| Built-in Reference | When It Loads |
+| Built-in Guide | What It Helps With |
 | --- | --- |
-| [`skills/long-run/SKILL.md`](skills/long-run/SKILL.md) | Always — post-compaction native-agent framing, read-only alignment, capability floor & stop-loss discipline, compute transparency, zero-duplication brief + post-compaction ASCII dashboard, and debriefs (~1,500 words). |
-| [`references/exploratory-runs.md`](skills/long-run/references/exploratory-runs.md) | Open-theme / exploratory runs (4–8h) — breadth-before-depth gate, whole-menu Review #1, invariance + simple-rival check, hard stop-loss against toy tunneling, and `exp/<run-id>` branch hygiene. |
-| [`references/hosts.md`](skills/long-run/references/hosts.md) | Three-harness execution matrix — **Codex** (Persistent `<persistent_mode>` bias & `/goal` + `codex exec`), **Claude Code** (`/goal` dialogue-only judge + `claude -p`), and **Antigravity** (`/goal` stop hook + `agy -p`). |
-| [`references/cross-review.md`](skills/long-run/references/cross-review.md) | Cross-CLI protocol across `Claude Code`, `Codex`, and `Antigravity` — heterogeneous pairing matrix, **goal-aware full-worktree read-only review** (visible `reviews/` trail + stop-loss veto), and **isolated worktree delegated execution**. |
+| [Core Workflow](skills/long-run/SKILL.md) | Pre-run goal & compute alignment, concise overnight briefs, morning ASCII progress maps, and post-run debriefs. |
+| [Exploratory Runs](skills/long-run/references/exploratory-runs.md) | 4–8 hour open-ended scouting: testing multiple directions first, running fair baselines, and knowing when to pivot or stop. |
+| [Agent Setup Tips](skills/long-run/references/hosts.md) | Practical launch tips for long-running modes across Codex, Claude Code, and Antigravity. |
+| [Cross-Model Review & Teamwork](skills/long-run/references/cross-review.md) | Pairing Claude Code, Codex, and Antigravity for independent second opinions and safe, isolated subtask handoffs. |
 
-## Companion Suite
+## Works Great With
 
-Pairs naturally with [**Clear-Eyed Skills**](https://github.com/JinPLu/clear-eyed-skills) to form a complete research & engineering loop:
-`clear-eyed-reading` (demystify external papers) → `clear-eyed-deep-review` (audit your project & pick the next move) → **`long-run`** (delegate multi-hour autonomous execution cleanly).
+Pairs naturally with [**Clear-Eyed Skills**](https://github.com/JinPLu/clear-eyed-skills) for an end-to-end research and engineering workflow:
+`clear-eyed-reading` (read papers critically) → `clear-eyed-deep-review` (audit your repo & pick the next move) → **`long-run`** (delegate multi-hour execution cleanly).
 
-## Development & License
+## More
 
-Run `python3 scripts/check_repo.py` and `git diff --check` to validate metadata, relative links, [`evals/cases.yaml`](evals/cases.yaml), and open-source privacy hygiene. Showcase graphics render from [`assets/long-run-demo.html`](assets/long-run-demo.html) (`#en` for English). See [`CHANGELOG.md`](CHANGELOG.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), and [MIT License](LICENSE).
+See [What's New](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), and [MIT License](LICENSE).
