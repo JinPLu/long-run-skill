@@ -4,6 +4,19 @@
 
 User-facing release notes for **Long Run (`long-run`)** — an agent skill that helps you delegate 8–24 hour unattended coding and research runs without micromanaging or waking up to drifted work.
 
+## [Unreleased]
+
+Redesigned after checking the skill against real runs, Anthropic's and OpenAI's guidance on long-running agents, and the three CLIs themselves. The reasons are in [docs/design.md](docs/design.md).
+
+- **Fixed: the installer deleted your files.** Reinstalling wiped anything else stored in the installed `long-run` folder, such as private notes. Those files are now kept, and `--link` stops instead of replacing them.
+- **Fixed: peer CLI commands.** The Codex delegation command always failed because of two conflicting flags. The Antigravity review could report success with an empty answer. Worktree cleanup could discard work that had not been merged. Every review now has to contain a verdict before it counts.
+- **New: a check the agent can run itself.** If none exists, building one is the first deliverable. This replaces discovering problems in the morning.
+- **New: nobody will answer at 3 a.m.** Briefs say what the agent does with a decision that is really yours, and what really ends the run.
+- **New: guardrails that hold.** Costly boundaries come with a control such as branch protection or file permissions, not only a sentence.
+- **New: what stops a run overnight.** Launch notes for each host cover permission pauses, sleeping laptops, jobs that finish unnoticed, and usage limits, with links to the sources.
+- **Works with a mainline file:** if the project keeps its main direction in one file, briefs take their purpose, drop condition, and ruled-out directions from it. Scouting runs bring back candidates, and you choose.
+- **Simpler:** plain prose instead of fixed sections and codes, three review verdicts instead of five, research-only rules moved out of the core, and far less bold text. `exploratory-runs.md` is now part of `research-runs.md`.
+
 ## [v1.2.0] — 2026-12-22
 
 Streamlined from first principles (~27% leaner overall) to stop false stops from broken setups, catch made-up settings before launch, and eliminate wasted idle hours.

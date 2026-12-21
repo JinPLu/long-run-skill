@@ -66,30 +66,57 @@ def remove_existing(path: Path) -> None:
         shutil.rmtree(path)
 
 
-def install_into(dest: Path, source: Path, link: bool, dry_run: bool, clean_legacy: bool) -> None:
+def foreign_entries(target: Path, managed: set[str]) -> list[str]:
+    """Top-level entries in an installed folder that this installer did not put there."""
+    if target.is_symlink() or not target.is_dir():
+        return []
+    return sorted(p.name for p in target.iterdir() if p.name not in managed and p.name != ".DS_Store")
+
+
+def install_into(dest: Path, source: Path, link: bool, dry_run: bool, clean_legacy: bool) -> bool:
+    """Install into one skills directory. Returns False if it was skipped to protect user files."""
+    managed = {p.name for p in source.iterdir()}
     if not dry_run:
         dest.mkdir(parents=True, exist_ok=True)
     if clean_legacy:
         for legacy in LEGACY_NAMES:
             legacy_path = dest / legacy
-            if legacy_path.is_symlink() or legacy_path.exists():
-                print(f"remove {legacy_path}")
-                if not dry_run:
-                    remove_existing(legacy_path)
+            if not (legacy_path.is_symlink() or legacy_path.exists()):
+                continue
+            extra = foreign_entries(legacy_path, managed)
+            if extra:
+                print(f"keep {legacy_path}: it also holds {', '.join(extra)}; move those out, then delete it")
+                continue
+            print(f"remove {legacy_path}")
+            if not dry_run:
+                remove_existing(legacy_path)
     target = dest / SKILL_NAME
+    extra = foreign_entries(target, managed)
+    if link and extra:
+        print(
+            f"skip {target}: it also holds {', '.join(extra)}, which a symlink would replace; "
+            "move those out and run again",
+            file=sys.stderr,
+        )
+        return False
     mode_verb = "link" if link else "copy"
-    print(f"{mode_verb} {source.relative_to(ROOT)} -> {target}")
+    kept = f" (keeping {', '.join(extra)})" if extra else ""
+    print(f"{mode_verb} {source.relative_to(ROOT)} -> {target}{kept}")
     if dry_run:
-        return
-    if target.is_symlink() or target.exists():
-        if target.resolve() == source.resolve() and (not link or target.is_symlink()):
-            if link:
-                return
-        remove_existing(target)
+        return True
     if link:
+        if target.is_symlink() and target.resolve() == source.resolve():
+            return True
+        if target.is_symlink() or target.exists():
+            remove_existing(target)
         os.symlink(source, target)
-    else:
-        shutil.copytree(source, target)
+        return True
+    if target.is_symlink() or target.is_file():
+        remove_existing(target)
+    for name in managed:
+        remove_existing(target / name)
+    shutil.copytree(source, target, dirs_exist_ok=True)
+    return True
 
 
 def main() -> int:
@@ -153,9 +180,11 @@ def main() -> int:
         return 1
 
     source = skill_source()
-    for dest in dests:
+    results = [
         install_into(dest, source, link=args.link, dry_run=args.dry_run, clean_legacy=not args.keep_legacy)
-    return 0
+        for dest in dests
+    ]
+    return 0 if all(results) else 1
 
 
 if __name__ == "__main__":

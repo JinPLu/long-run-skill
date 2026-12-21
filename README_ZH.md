@@ -16,6 +16,7 @@
 - **开跑前先对齐目标与算力账本：** 用大白话理清“跑完手里要拿到什么”，并把真实卡池容量与预计耗时并排摆清，避免白烧整晚算力或被莫名其妙的小上限卡住。
 - **给足自由度，不把强模型绑死：** 用简短的终态目标和少数真红线替代冗长清单，让模型敢于质疑旧设想，凭实验数据自己走出更优路线。
 - **连跑十几个小时也不失忆、不走偏、不白等：** 防止 Agent 多次压缩后偷偷降级成简单玩具，也防止把坏配置或接口极性错误误判成方向失败；尽早跑通简单强基线、走不通果断止损、跑完立刻提前收口，且实验分支和大体积原始产物绝不污染 `main`。
+- **少在准备环节白丢一晚：** 按你用的平台列出离开前要确认的事，例如权限、电脑不休眠、作业结束能唤醒 Agent，并指出哪些红线该用机制拦住，而不是只写在委托书里。
 - **真正拦得住跑偏的跨模型互审：** 支持让 Claude Code、Codex、Antigravity 对照你的原始目标通读全仓互审，挡住“自圆其说”的结论；也能把子任务隔离委派给另一个模型安全执行。
 - **睡醒几秒验收的一屏 ASCII 地图：** 进展、关键结论、资源消耗和待你拍板的事项浓缩在一张纯文本视图里，明早打开一眼看全。
 
@@ -69,15 +70,17 @@ cp -R long-run-skill/skills/long-run /path/to/skills/
 | 内置指南 | 适用场景 |
 | --- | --- |
 | [主工作流](skills/long-run/SKILL.md) | 开跑前目标与算力对齐、精炼过夜委托书、晨间一屏 ASCII 验收地图与跑后复盘。 |
-| [探索定题模式](skills/long-run/references/exploratory-runs.md) | 4–8 小时开放式调研与试错：先横向对比多个方向、尽早过强基线、该转向时果断止损。 |
-| [多平台启动参考](skills/long-run/references/hosts.md) | Codex、Claude Code、Antigravity 各自长跑模式的实用启动建议与避坑要点。 |
+| [科研型长跑](skills/long-run/references/research-runs.md) | 要得出实验结论的长跑：公平基线、可信的正负结果、留出数据隔离，以及方向未定时的 4–8 小时探索定题。 |
+| [多平台启动参考](skills/long-run/references/hosts.md) | 离开前要做的事、启动命令，以及 Codex、Claude Code、Antigravity 上会让过夜任务中断的限制。 |
 | [跨模型互审与协作](skills/long-run/references/cross-review.md) | 让 Claude Code、Codex、Antigravity 互相做独立复核，或把子任务隔离委派给另一个模型安全执行。 |
 
 ## 配套推荐
 
-与 [**Clear-Eyed Skills**](https://github.com/JinPLu/clear-eyed-skills) 天然配套，组成完整的科研与工程推进闭环：
-`clear-eyed-reading`（祛魅读外部论文）→ `clear-eyed-deep-review`（审视自有项目、选定下一步）→ **`long-run`**（把定好的方向或探索任务干净地委托给 Agent 过夜执行）。
+与 [**Clear-Eyed Skills**](https://github.com/JinPLu/clear-eyed-skills) 以及 [**Teamwork**](https://github.com/JinPLu/teamwork-simplify) 里的 `mainline` 天然配套，组成完整的科研与工程推进闭环：
+`clear-eyed-reading`（祛魅读外部论文）→ `clear-eyed-deep-review`（审视自有项目）→ `mainline`（和你一起敲定主线，并写进一个文件）→ **`long-run`**（把定好的方向或探索任务干净地委托给 Agent 过夜执行）。
+
+每个都能单独使用。如果项目里有主线文件，Long Run 会从中取任务目的、放弃条件和已否决的方向。
 
 ## 更多信息
 
-查看 [更新日志](CHANGELOG_ZH.md)、[贡献指南](CONTRIBUTING.md)、[安全说明](SECURITY.md) 与 [MIT 开源协议](LICENSE)。
+查看 [设计依据](docs/design.md)（英文）、[更新日志](CHANGELOG_ZH.md)、[贡献指南](CONTRIBUTING.md)、[安全说明](SECURITY.md) 与 [MIT 开源协议](LICENSE)。

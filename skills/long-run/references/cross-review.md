@@ -1,94 +1,109 @@
-# Cross-CLI Review & Delegated Execution (Claude Code · Codex · Antigravity)
+# Outside Review and Delegation Across CLIs
 
-Use a peer CLI across **Claude Code (`claude`)**, **Codex (`codex`)**, and **Antigravity (`agy`)** for two distinct jobs (never mix their permission profiles; verify live flags/models via `--help` or `agy models`):
-- **Mode A — Goal-Aware, Conclusion-Blind Read-Only Review:** audit the **full live worktree** against the **original user brief** to catch *both* false-positive shortcuts and false-negative testbed distortions before hours of compute are wasted.
-- **Mode B — Isolated Delegated Execution:** hand a self-contained implementation slice to a peer CLI inside its own sibling git worktree.
+Contents: [why and when](#why-and-when) · [the question file](#the-question-file) · [handling the verdict](#handling-the-verdict) · [review commands](#review-commands) · [delegating a slice of work](#delegating-a-slice-of-work)
 
-## 1. Heterogeneous Pairing Matrix & Iron Laws
+## Why and When
 
-| Primary Host (Caller) | Valid Heterogeneous Peer(s) | Avoid (Same-Family Trap) |
-| --- | --- | --- |
-| **Codex** (OpenAI) | `claude` (Claude) or `agy` (`gemini-*`) | `codex` |
-| **Claude Code** (Claude) | `codex` (OpenAI) or `agy` (`gemini-*`) | `claude` **and** `agy --model claude-*` |
-| **Antigravity** (Gemini) | `codex` (OpenAI) or `claude` (Claude) | `agy` (`gemini-*`) |
+Agents grade their own work generously. A reader with a fresh context, who sees the files and not the author's reasoning, catches what the author talked itself into. A model from another vendor also brings different blind spots, so prefer one:
 
-1. **Main-session only:** invoke peer CLIs from the main session, never inside a subagent.
-2. **Respect sandbox/network walls:** never loop or bypass network-isolated sandboxes; report `blocked` or invoke from a permitted session.
-3. **Subscription auth by default:** `unset` metered API keys (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `GEMINI_API_KEY`) and verify auth (`claude auth status`, `codex login status`, `agy login --status`).
-4. **Single-writer isolation:** Mode A reads `$WORKTREE_DIR` (and `$RAW_LOG_DIR`) directly; Mode B runs strictly in a sibling worktree `$PEER_WT`.
-5. **Visible audit trail & re-verification:** save `question.md`, raw peer output, model slug, and timestamp in a **visible `reviews/` folder** (never only `.gitignore`d temp dirs), link its path + verdict in the ASCII dashboard, and re-verify load-bearing claims in primary files yourself.
+- Running in Codex: use `claude`, or `agy` with a `gemini-*` model.
+- Running in Claude Code: use `codex`, or `agy` with a `gemini-*` model (`agy` also serves Claude models, which would not be an outside view).
+- Running in Antigravity on Gemini: use `codex` or `claude`.
 
-## 2. Mode A — Goal-Aware, Conclusion-Blind Read-Only Review
+If no other vendor is reachable, use a fresh session of the same family and label it so. If nothing works, mark the result `UNREVIEWED`, carry on with work that does not depend on it, and leave the final call to the user as provisional. Do not retry past a network-isolated sandbox.
 
-- **When:** (1) Before locking a main route or scaling compute (in exploratory runs: over the **entire cross-axis breadth menu**), and (2) over the **final decisive runs** before GO/NO-GO (any later decisive run must be re-reviewed or labeled `UNREVIEWED`).
-- **`question.md` (conclusion-blind, NEVER goal-blind):**
-  1. **Paste the user's original brief & frozen contracts verbatim at the top**;
-  2. **List neutral repo/log/media paths and raw metrics** — zero draft verdicts, self-praise, preferred hypotheses, or artificial scope/word/time gags;
-  3. **Ask two mandatory questions in order:**
-     - **Q1 — Two-Sided Validity Gate (False-Positive & False-Negative Check):** *Against the original brief above, check BOTH directions with exact `file:line` or artifact evidence: (a) **False-positive shortcuts** — did the run silently downgrade the model/task class, simplify public benchmarks, starve baselines of inputs/tools, or chase a metric/normalization quirk? (b) **False-negative testbed distortions** — does any negative or zero-gain verdict stem from non-native model configs (resolution/schedule/history mismatch), inverted interface polarity, unactivated/dead penalty weights, collapsed demo diversity, or leaky verifiers? Return `PASS`, `FIX_TESTBED`, `HOLD`, `PIVOT`, or `REJECT`.*
-     - **Q2 — Strongest Counter-Explanation & Single Check:** *What is the strongest rival explanation, confounder, or bug in raw files, and what minimal check settles it?*
-- **Full live worktree + realistic timeouts:** point directly at `$WORKTREE_DIR` + `$RAW_LOG_DIR` (never a cherry-picked copy folder); budget **10–20 min** (`timeout 900`–`1200` / `--print-timeout 15m`) for full audits, 3–5 min only for narrow spot checks.
-- **Binding gate:** `HOLD / PIVOT / REJECT` blocks locking the headline claim until refuted with new reviewed primary evidence or pivoted/closed negatively; `FIX_TESTBED` requires repairing the broken setup and re-testing before declaring scientific falsification.
+Review twice: before most of the budget goes into one route (when choosing between directions, over the whole set of candidates), and over the results the final conclusion rests on. A deciding result that arrives after the last review is unreviewed. Call the reviewer from the main session, where the decision gets made.
+
+## The Question File
+
+Write `question.md` in a visible `reviews/<round>/` folder. Include:
+
+1. The original brief, word for word. The reviewer should know the goal.
+2. Absolute paths to the worktree, key files, raw logs, and raw numbers. The reviewer may have no shell to search with, and it should judge the code and artifacts, not a write-up of them.
+3. No verdict, preferred explanation, or praise of your own. The reviewer should not know what you hope to hear.
+4. The questions:
+
+```text
+Read the files yourself. Do not edit, run experiments, or delegate.
+1. Does the work answer the brief, or an easier version of it? Look for a smaller
+   model or task, a changed benchmark, baselines given less, or a gamed metric.
+2. Could any negative result come from a broken setup? Look for a wrong configuration,
+   flipped polarity, a change that never took effect, or a faulty checker.
+3. What is the strongest other explanation, and the smallest check that would settle it?
+Report only what would change the conclusion or break the brief, each with file:line.
+Skip style. Say what you could not open.
+Last line: VERDICT: PASS (conclusion holds), FIX (setup or evidence is broken; say what),
+or REJECT (evidence does not support the conclusion).
+```
+
+The "only what would change the conclusion" line matters: a reviewer asked to find problems always finds some, and fixing all of them bloats the work.
+
+## Handling the Verdict
+
+First make sure there was a review. A CLI can exit 0 with an empty answer, so check that the file contains a `VERDICT:` line, and rerun it if not.
+
+Then treat each finding as a claim to check in the primary files. `FIX` means repair and rerun before drawing any conclusion, a negative one included. After `FIX` or `REJECT`, the claim stays open until it is fixed or answered in the same folder with first-hand evidence; argument alone does not close it. If you and the reviewer still disagree, run the smallest deciding experiment, or put the disagreement under "For you" in the dashboard. Keep the question, raw answer, model name, and time together, and link the folder from the dashboard.
+
+## Review Commands
+
+Checked on 2026-12-22 with Claude Code 2.1.354, Codex 0.179.0, and agy 1.6.1. Flags change, so confirm with `--help`. Older macOS has no `timeout`; use `gtimeout` from coreutils. All three give the reviewer read access only. `env -u` keeps the call on the subscription login instead of a metered key, for that command only. Large repositories have needed more than 15 minutes; listing key paths in the question helps more than a longer timeout.
 
 ```bash
-# REVIEW_DIR="$RUN_LOG_DIR/reviews/r1" && mkdir -p "$REVIEW_DIR"
-# QUESTION_FILE="$REVIEW_DIR/question.md"
+# Absolute paths: REVIEW=<...>/reviews/r1  WORKTREE=<...>  RAW_LOGS=<...>
+cd "$WORKTREE"
 
-# Claude Code — strict zero-shell read-only over full live worktree + raw logs
-# Add --restricted to confine file tools; add Bash(git status:*) Bash(git diff:*) Bash(git log:*) if git inspection is needed.
-unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN ANTHROPIC_BASE_URL
-timeout 900 claude -p --model "$CLAUDE_MODEL" --effort xhigh \
+# Claude Code: file tools only, user and project settings ignored
+env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_BASE_URL \
+timeout 1200 claude -p --model "$CLAUDE_MODEL" --effort high --restricted \
   --permission-mode dontAsk --permission-prompts none \
   --tools Read,Glob,Grep --allowedTools Read,Glob,Grep \
   --disable-slash-commands --no-session-persistence --strict-mcp-config \
-  --add-dir "$WORKTREE_DIR" --add-dir "$RAW_LOG_DIR" \
-  < "$QUESTION_FILE" > "$REVIEW_DIR/claude.md"
+  --add-dir "$WORKTREE" --add-dir "$RAW_LOGS" \
+  < "$REVIEW/question.md" > "$REVIEW/claude.md"
 
-# Codex — OS-enforced read-only sandbox, ephemeral, stdin (`-`); check `codex exec --help` for effort flag
-unset OPENAI_API_KEY
-timeout 900 codex exec -s read-only -m "$OPENAI_MODEL" \
-  -C "$WORKTREE_DIR" --skip-git-repo-check --ephemeral --no-subagents \
-  -o "$REVIEW_DIR/codex.md" - < "$QUESTION_FILE"
+# Codex: read-only sandbox enforced by the operating system
+env -u OPENAI_API_KEY \
+timeout 1200 codex exec -s read-only -m "$OPENAI_MODEL" -C "$WORKTREE" \
+  --skip-git-repo-check --ephemeral --no-subagents \
+  -o "$REVIEW/codex.md" - < "$REVIEW/question.md"
 
-# Antigravity — pick a `gemini-*` slug via `agy models`; deny writes & MCP explicitly (mode plan alone is prompt-level)
-# Clean saved runs via `agy conversations` (`agy` has no `--ephemeral` flag).
-unset GOOGLE_API_KEY GEMINI_API_KEY
-agy -p "$(cat "$QUESTION_FILE")" --model "$GEMINI_MODEL" --mode plan --sandbox \
-  --disable-slash-commands --print-timeout 15m --output-format json \
-  --add-dir "$WORKTREE_DIR" --add-dir "$RAW_LOG_DIR" \
-  --settings '{"permissions":{"deny":["write_file(*)","mcp(*)"],"allow":["read_file(*)","command(git status)","command(git diff)","command(git log)"]}}' \
-  > "$REVIEW_DIR/agy.json"
+# Antigravity: choose a gemini-* model from `agy models`.
+# Keep "command(*)" under deny. Without it, a shell call the headless mode cannot
+# prompt for can end the review with status SUCCESS and an empty answer.
+env -u GOOGLE_API_KEY -u GEMINI_API_KEY \
+timeout 1200 agy -p "$(cat "$REVIEW/question.md")" --model "$GEMINI_MODEL" \
+  --sandbox --disable-slash-commands --print-timeout 19m \
+  --add-dir "$WORKTREE" --add-dir "$RAW_LOGS" \
+  --settings '{"permissions":{"allow":["read_file(*)"],"deny":["write_file(*)","command(*)","mcp(*)"]}}' \
+  > "$REVIEW/agy.md"
+
+# Did a review actually come back?
+for f in "$REVIEW"/{claude,codex,agy}.md; do
+  [ -e "$f" ] && { grep -q 'VERDICT:' "$f" || echo "no review in $f"; }
+done
 ```
 
-## 3. Mode B — Isolated Delegated Execution
+## Delegating a Slice of Work
 
-Use only for self-contained slices with clear file/test boundaries. Put scope, acceptance tests, and forbidden paths in `$TASK_FILE`. Pre-create one sibling worktree `$PEER_WT` off your run branch, audit `git status --short`, `git diff --stat`, `git log -p`, and tests before cherry-picking onto your run branch (never `main`), then remove `$PEER_WT` and delete the temp branch.
+Hand over only a self-contained slice with a clear file boundary and its own test. `task.md` states the scope, the acceptance test, the files that are off limits, and "do not commit". The peer works in its own worktree so that two writers never share files.
 
 ```bash
-# BASE_SHA="$(git -C "$WORKTREE_DIR" rev-parse HEAD)"
-# PEER_WT="$(dirname "$WORKTREE_DIR")/wt-peer-slice"
-# git -C "$WORKTREE_DIR" worktree add "$PEER_WT" -b exp/peer-slice "$BASE_SHA"
+# Absolute paths: PEER=<...>/wt-slice  OUT=<...>/delegated/slice
+git -C "$WORKTREE" worktree add "$PEER" -b exp/slice
 
-# Codex
-unset OPENAI_API_KEY
-timeout 1200 codex exec -s workspace-write --approve-for-me \
-  -m "$OPENAI_MODEL" -C "$PEER_WT" -o "$PEER_WT/peer-result.md" - < "$TASK_FILE"
+# Codex (--approve-for-me already implies the workspace-write sandbox; adding -s is an error)
+env -u OPENAI_API_KEY timeout 1200 codex exec --approve-for-me \
+  -m "$OPENAI_MODEL" -C "$PEER" -o "$OUT/codex.md" - < "$OUT/task.md"
 
-# Claude Code (cd into "$PEER_WT"; do not --add-dir back to caller)
-unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN ANTHROPIC_BASE_URL
-( cd "$PEER_WT" && timeout 1200 claude -p --model "$CLAUDE_MODEL" --effort high \
-    --permission-mode auto < "$TASK_FILE" > peer-result.md )
+# Claude Code
+( cd "$PEER" && env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_BASE_URL \
+  timeout 1200 claude -p --model "$CLAUDE_MODEL" --effort high \
+  --permission-mode auto --permission-prompts none < "$OUT/task.md" > "$OUT/claude.md" )
 
-# Antigravity (cd into "$PEER_WT"; `--add-dir` does not change cwd)
-unset GOOGLE_API_KEY GEMINI_API_KEY
-( cd "$PEER_WT" && agy -p "$(cat "$TASK_FILE")" --model "$GEMINI_MODEL" --mode auto \
-    --sandbox --print-timeout 20m --output-format json > peer-result.json )
-
-# Audit & cleanup:
-# git -C "$PEER_WT" status --short && git -C "$PEER_WT" diff --stat "$BASE_SHA"
-# git -C "$WORKTREE_DIR" worktree remove --force "$PEER_WT" && git -C "$WORKTREE_DIR" branch -D exp/peer-slice
+# Antigravity (--add-dir does not change the working directory, so cd first)
+( cd "$PEER" && env -u GOOGLE_API_KEY -u GEMINI_API_KEY \
+  timeout 1200 agy -p "$(cat "$OUT/task.md")" --model "$GEMINI_MODEL" \
+  --mode auto --sandbox --print-timeout 19m > "$OUT/agy.md" )
 ```
 
-## 4. Referencing Cross-CLI in a Brief (1–2 Lines Max)
-
-- **Good:** *"Before scaling a route and over the final decisive runs, run goal-aware full-worktree read-only cross-review via local Claude Code / Antigravity Gemini (`question.md` includes this brief verbatim + neutral paths, 10–15m budget, saved in `reviews/` and linked in the dashboard; `HOLD/PIVOT/REJECT` blocks locking and `FIX_TESTBED` requires fixing broken setups first)."*
+Read `git -C "$PEER" status --short` and the full diff, and run the acceptance test yourself. Then commit in the peer worktree and merge into the run branch. Clean up with `git worktree remove "$PEER"` and `git branch -d exp/slice`. Both refuse while work has not been taken over; look at why before reaching for a force option.

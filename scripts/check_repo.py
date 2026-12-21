@@ -59,8 +59,11 @@ def validate_skill() -> list[str]:
         errors.append(f"SKILL.md description length out of bounds: {len(desc)}")
     if not meta.get("argument-hint"):
         errors.append("SKILL.md missing argument-hint")
-    if len(SKILL_MD.read_text(encoding="utf-8")) > 16000:
-        errors.append(f"SKILL.md exceeds 16k lean budget ({len(SKILL_MD.read_text(encoding='utf-8'))})")
+    # Claude Code keeps only the first 5,000 tokens of a skill after compaction; this stays
+    # well inside that and stops the file from quietly growing back.
+    size = len(SKILL_MD.read_text(encoding="utf-8"))
+    if size > 11000:
+        errors.append(f"SKILL.md exceeds its 11,000-character budget ({size})")
 
     # Check relative links inside skills/long-run/
     for md in SKILL_DIR.rglob("*.md"):
@@ -102,6 +105,8 @@ def validate_evals() -> list[str]:
         errors.append("evals/cases.yaml contains duplicate case IDs")
     if "skill: long-run" not in text:
         errors.append("evals/cases.yaml missing skill: long-run entries")
+    if not re.search(r"^should_not_trigger:\s*$", text, re.M):
+        errors.append("evals/cases.yaml missing should_not_trigger requests")
     return errors
 
 

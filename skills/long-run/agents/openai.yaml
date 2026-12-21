@@ -1,4 +1,4 @@
 interface:
   display_name: "Long Run"
-  short_description: "Draft plain, mainline-anchored autonomous long-run briefs"
-  default_prompt: "Use $long-run to inspect project decision docs and live compute capacity, align deliverables by core contribution in plain community terms, confirm compute authorization, and draft a high-freedom long-run brief."
+  short_description: "Brief an agent for hours of unattended work"
+  default_prompt: "Use $long-run to read the project's decisions and real compute capacity, agree with me on what I will have at the end and what is still undecided, and then write a short brief that leaves the method to the agent."

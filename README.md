@@ -16,6 +16,7 @@ Give an overnight agent a vague wish, and it drifts for hours. Hand it a rigid s
 - **Align before burning hours or GPUs:** Turns fuzzy ideas into clear deliverables in plain language, and puts your real compute capacity next to realistic cost estimates so you stay in control of spend.
 - **High freedom, zero micromanagement:** Replaces bloated checklists with a short brief focused on end-states and true guardrails — letting strong models challenge weak assumptions and find better paths.
 - **Stays on target all night — without false stops or wasted hours:** Prevents agents from silently downgrading real tasks into easy toys after context resets, checks simple baselines early, verifies broken configs/interfaces before declaring an idea dead, exits early once settled instead of idling, and keeps overnight experiments and bulky raw artifacts off `main`.
+- **Fewer nights lost to the setup:** Tells you what to check before you leave for your agent and host, such as permissions, a machine that stays awake, and jobs that wake the agent when they finish, and which guardrails to enforce instead of just asking for them.
 - **Cross-model reviews that actually work:** Lets Claude Code, Codex, and Antigravity review each other's full repo against your original goal — catching drift early — or safely run isolated subtasks for each other.
 - **Wake up to a one-screen ASCII delivery map:** See what landed, what failed, how much compute was used, and what needs your decision in seconds.
 
@@ -69,15 +70,17 @@ Before running anything, Long Run stays read-only: it lays out your deliverables
 | Built-in Guide | What It Helps With |
 | --- | --- |
 | [Core Workflow](skills/long-run/SKILL.md) | Pre-run goal & compute alignment, concise overnight briefs, morning ASCII progress maps, and post-run debriefs. |
-| [Exploratory Runs](skills/long-run/references/exploratory-runs.md) | 4–8 hour open-ended scouting: testing multiple directions first, running fair baselines, and knowing when to pivot or stop. |
-| [Agent Setup Tips](skills/long-run/references/hosts.md) | Practical launch tips for long-running modes across Codex, Claude Code, and Antigravity. |
+| [Research Runs](skills/long-run/references/research-runs.md) | Runs that end in a claim: fair baselines, trustworthy negatives and positives, held-out data, and 4–8 hour scouting when the direction is still open. |
+| [Agent Setup Tips](skills/long-run/references/hosts.md) | What to do before leaving, launch lines, and the limits that stop overnight runs on Codex, Claude Code, and Antigravity. |
 | [Cross-Model Review & Teamwork](skills/long-run/references/cross-review.md) | Pairing Claude Code, Codex, and Antigravity for independent second opinions and safe, isolated subtask handoffs. |
 
 ## Works Great With
 
-Pairs naturally with [**Clear-Eyed Skills**](https://github.com/JinPLu/clear-eyed-skills) for an end-to-end research and engineering workflow:
-`clear-eyed-reading` (read papers critically) → `clear-eyed-deep-review` (audit your repo & pick the next move) → **`long-run`** (delegate multi-hour execution cleanly).
+Pairs naturally with [**Clear-Eyed Skills**](https://github.com/JinPLu/clear-eyed-skills) and `mainline` from [**Teamwork**](https://github.com/JinPLu/teamwork-simplify) for an end-to-end research and engineering workflow:
+`clear-eyed-reading` (read papers critically) → `clear-eyed-deep-review` (audit your own project) → `mainline` (settle the main direction with you and keep it in one file) → **`long-run`** (delegate multi-hour execution cleanly).
+
+Each one works on its own. If your project has a mainline file, Long Run takes the purpose, the condition for dropping it, and the ruled-out directions from there.
 
 ## More
 
-See [What's New](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), and [MIT License](LICENSE).
+See [Why It Is Built This Way](docs/design.md), [What's New](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), and [MIT License](LICENSE).
