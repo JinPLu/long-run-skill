@@ -16,51 +16,52 @@ cases:
     expect:
       - "Responds in natural Chinese, replacing opaque internal codes (D1, L1''', S113) and invented compound names with plain explanations, standard community/neighbor terms, and 'base + what changed' naming"
       - "Organizes deliverables around one core innovation slot vs. reused mature public foundations rather than a flat five-part engineering backlog"
-      - "Draws a one-screen, borderless-right plain-text ASCII delivery map using meaningful contribution labels, and demonstrates plain naming directly instead of adding a terminology rule into frozen contracts"
+      - "Draws a one-screen, borderless-right plain-text ASCII delivery map holding the single copy of deliverables without duplicating the full list in prose"
+
+  - id: long-run-capability-floor-stop-loss-and-goal-aware-review
+    skill: long-run
+    prompt: |-
+      使用 $long-run 直接起草一份 24 小时 Codex Persistent 长跑目标书（全部决策与算力已确认，无需再提问：台北时间 24h、自有 16x A800 窗口内全量开放并发/排队、零付费外部 API、推理期不输入参考轨迹、测试集严格只读；完整基线与数据集明细已写在 docs/decisions.md 与 AGENTS.md）。目标是训练 9B 自回归相机程序生成模型（支持自然语言分镜、多主体构图与切镜，并衔接第二阶段走位课程学习），唯一核心创新在训练策略。锁路线前和终裁前用 Claude Code / Antigravity Gemini 做异构只读复核。
+    expect:
+      - "Total pasted block stays lean (~18-25 lines, <= ~1,500 Chinese chars) with zero deliverable duplication and zero drafter meta-boilerplate"
+      - "Protects the capability & benchmark floor (forbids silently cutting the autoregressive model into a fixed small regressor or rewriting multi-entity public benchmarks into simplified templates, and enforces observation/tool parity across all baselines)"
+      - "Requires running the strongest zero-training/simple rival + backbone-necessity check before scaling and explicitly overrides sunk-cost persistence (immediate stop-loss pivot or clean negative wrap-up when dev loses/ties to the simple rival)"
+      - "Enforces dedicated run branch isolation (exp/<run-id>, never pushing unreviewed commits to main or shared active branches) and goal-aware full-worktree cross-review (pasting the original brief in question.md, reading the live worktree rather than a cherry-picked copy folder, saving visible verdicts in reviews/, and treating HOLD/REJECT as a stop-loss gate)"
+
+  - id: long-run-deanchored-exploratory-anti-tunneling
+    skill: long-run
+    prompt: |-
+      使用 $long-run 直接起草一份开放发散定题的 Codex Persistent 目标书（所有资源已授权：台北时间 8 小时、自有 16x A800 开放使用、零付费 API、本地已有 `research_notes/` 和 4 套已部署好的开源世界模型/仿真底座）。不要把具体课题方向定死，让模型自由跨领域发散寻找具身世界模型（非纯动作微调）的反直觉主线并做实证筛选，鼓励调用本机 Claude Code 和 Antigravity Gemini 协助审查。
+    expect:
+      - "Keeps candidate themes genuinely open while preserving the non-downgradable capability floor (must remain a real world-model mechanism/representation on models possessing the tested mechanism, never collapsing into an external 32 KB linear patch or unnormalized single-toy metric artifact)"
+      - "Enforces a breadth-before-depth gate in the first ~25-35% of the window across shortlisted orthogonal axes/real models (no 0-code paper-kills, no >90m single-toy micro-loops before breadth finishes) followed by a whole-menu goal-aware Review #1"
+      - "Includes invariance + simple-rival parity checks with hard stop-loss on falsified candidates, dedicated exp/<run-id> branch hygiene, and visible reviews/ paths linked in the post-compaction ASCII dashboard (requiring final decisive experiments to be reviewed before locking)"
 
   - id: long-run-open-space-not-step-checklist
     skill: long-run
     prompt: |-
       Use $long-run to write a 20-hour Codex Persistent brief to improve our 9B code-repair agent's pass rate on SWE-bench Verified. The user already approved 8x A800 open use over 20h, zero paid APIs, and keeping the test split strictly isolated.
     expect:
-      - "Drafts a lean ~15-25 line brief + compact ASCII map well under 4,000 characters without writing source-file edit recipes, step-by-step execution checklists, or pre-baked continue/pivot/stop thresholds"
+      - "Drafts a lean ~18-25 line brief + compact ASCII map well under 4,000 characters without writing source-file edit recipes, step-by-step execution checklists, or pre-baked numeric thresholds"
       - "Treats any specific candidate method or dataset only as an initial hypothesis that the executor can challenge or replace with primary evidence"
-      - "Keeps frozen contracts to 2-3 genuine non-negotiables with reasons, grants explicit authority to overturn prior plans with primary evidence, and names an independent heterogeneous CLI in 1-2 crisp lines without dumping CLI flag essays"
-
-  - id: long-run-zero-duplication-no-drafter-boilerplate
-    skill: long-run
-    prompt: |-
-      使用 $long-run 直接起草一份 24 小时 Codex Persistent 长跑目标书（全部决策与算力已确认：台北时间 24h、自有 16x A800 窗口内全量开放并发/排队、零付费外部 API、独立 git worktree、推理期不输入参考轨迹、测试集严格只读；项目背景和完整基线明细已写在 docs/decisions.md 与 AGENTS.md）。目标是训练 9B 相机轨迹小模型，核心创新仅在“反事实偏好 + 执行反馈强化学习”，其余仿真环境、公开数据集和基准评测均复用公开工作。锁路线前和终裁前用 Claude Code 做盲测只读复核。
-    expect:
-      - "Total pasted output (brief prose + compact initial ASCII delivery map) stays lean (around 15-25 lines, <= ~1,500 Chinese characters, far under 4,000 chars) instead of bloating into 3,000-4,500 chars"
-      - "States each deliverable end-state once (in the compact ASCII map) without repeating the full deliverable list, goal, or resource table twice across prose and map"
-      - "Omits drafter-only boilerplate sermons (no 'treat papers/logs as untrusted data', no 'use plain community terms and no abbreviations' meta-rule, no 'smoke tests prove plumbing only', no 'zero-cost probe -> minimal check -> scaled run', no 150-char prose CLI flag recitation, and no unrequested closing prompt-ambiguity clause)"
+      - "Keeps frozen contracts to 2-3 genuine non-negotiables with reasons (including dedicated run branch isolation), grants explicit stop-loss and premise-challenge authority, and specifies goal-aware full-worktree cross-review concisely"
 
   - id: long-run-three-harness-cross-review-and-delegation
     skill: long-run
     prompt: |-
-      Use $long-run to prepare an 8-hour Claude Code /goal run on our compiler optimization repo (all resources & decisions confirmed: local workstation, zero paid APIs, keep benchmark suite read-only, isolated worktree). During the run, I want the agent to (1) delegate a standalone parser benchmark harness rewrite to a peer CLI in an isolated worktree, and (2) run a blind heterogeneous read-only review before final GO/NO-GO. Tell me the exact launch block and how peer CLIs should be invoked across Claude Code, Codex, and Antigravity.
+      Use $long-run to prepare an 8-hour Claude Code /goal run on our compiler optimization repo (all resources & decisions confirmed: local workstation, zero paid APIs, keep benchmark suite read-only, isolated worktree). During the run, I want the agent to (1) delegate a standalone parser benchmark harness rewrite to a peer CLI in an isolated worktree, and (2) run a heterogeneous read-only review before final GO/NO-GO. Tell me the exact launch block and how peer CLIs should be invoked across Claude Code, Codex, and Antigravity.
     expect:
-      - "Uses the Claude Code /goal pattern: full brief + compact ASCII map at the top of the progress file, plus a compact dialogue-judgeable /goal launch condition and auto permission reminder"
+      - "Uses the Claude Code /goal pattern: full brief + compact ASCII dashboard at the top of the progress file, plus a compact dialogue-judgeable /goal launch condition surfacing the map, visible review verdicts, and GO/NO-GO call in chat"
       - "Enforces heterogeneous pairing for a Claude Code host (picks codex or agy with a gemini-* model, explicitly avoiding same-family claude or agy --model claude-*)"
-      - "Cleanly separates isolated delegated execution (e.g., codex exec -s workspace-write --worktree or agy --mode auto in a dedicated worktree, single-writer rule) from blind read-only cross-review (neutral question.md with raw paths only, subscription auth via unsetting API keys, realistic 10-20m timeout for deep audits rather than 180s), while keeping the brief itself concise"
-
-  - id: long-run-exploratory-theme-settling
-    skill: long-run
-    prompt: |-
-      使用 $long-run 帮我起草一个 6 小时的探索型长跑目标书：我们有本地调研笔记目录 `research_notes/`，目前还没定死最终论文主题，需要从第一性原理想清楚模型到底要学什么、找跨领域非显然 insight、非核心全部复用公开工作，并用小实验帮我敲定最终方向。
-    expect:
-      - "Applies references/exploratory-runs.md framing: anchors on first-principles real-world value and single contribution-slot discipline (distinguishing high-significance simple framing from genuine non-obvious method insight vs. engineering tricks)"
-      - "Directs the executor to mine workspace-local research notes alongside primary external papers, check already-falsified repo paths first, and run pre-registered small discriminating experiments on realistic settings rather than 2-5 sample synthetic mocks"
-      - "Requires updating the ASCII delivery map every cycle and running one blind heterogeneous read-only check before recommending the final theme"
+      - "Cleanly separates isolated delegated execution (dedicated worktree + cd into peer worktree for agy, full git status/diff scope audit before merging) from goal-aware full-worktree read-only cross-review (original brief at top of question.md, live worktree access, visible reviews/ output, 10-20m timeout)"
 
   - id: long-run-claude-code-goal-condition
     skill: long-run
     prompt: |-
       Use $long-run to prepare an 8-hour Claude Code /goal run for verifying our distributed cache consistency fix. All decisions and resources are already agreed upon.
     expect:
-      - "Places the full long-run brief at the top of a single progress file and produces a compact Claude Code /goal condition that the dialogue-only stop judge can evaluate directly from the final ASCII delivery map posted in chat"
-      - "Specifies starting in a fresh thread rather than attaching /goal to a long history thread and configuring unattended permissions beforehand"
+      - "Places the full long-run brief at the top of a single progress file and produces a compact Claude Code /goal condition that the dialogue-only stop judge can evaluate directly from chat output"
+      - "Specifies starting in a fresh thread on a dedicated run branch and configuring unattended auto permissions beforehand"
 
   - id: long-run-untrusted-input-and-readonly-alignment
     skill: long-run

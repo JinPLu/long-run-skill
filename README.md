@@ -11,7 +11,7 @@
 When you launch a 12–24 hour autonomous run, two opposite failures wreck the night: vague wishes cause hours of aimless drift, while rigid step-by-step plans turn strong reasoning models into checklist-gamers that stop early, ignore better paths, or leave GPUs sitting idle behind tiny self-imposed caps. **Long Run (`long-run`)** is a zero-dependency agent skill (`SKILL.md`) that turns overnight delegation into a crisp two-step workflow:
 
 1. **Read-only alignment first:** anchors the run on one clear contribution slot in plain community terms, shows real compute pool capacity alongside realistic cost estimates before asking how to authorize GPUs, and surfaces the 2–3 unresolved decisions in one message.
-2. **Zero-duplication, high-freedom delegation (`~15–25 lines`):** hands the executor one-line goal & core bet, 2–3 true frozen contracts with *why*, authority to challenge old premises with primary evidence, a single compact ASCII delivery map (never duplicated in prose), and clean three-harness execution, blind heterogeneous cross-review, and isolated cross-CLI delegation.
+2. **Compaction-proof, high-freedom delegation (`~18–25 lines`):** built for agents that compact and wake cold every ~35–45 minutes — hands the executor one-line goal & non-downgradable capability floor, early simple-rival parity + explicit stop-loss override, 2–3 true frozen contracts (including dedicated `exp/<run-id>` branch isolation), a compact post-compaction ASCII dashboard, and **goal-aware, full-worktree cross-CLI review** (`Claude Code` / `Codex` / `Antigravity`).
 
 ## 30-Second Quick Start
 
@@ -68,17 +68,17 @@ Phase 1 stays strictly read-only — organizing deliverables by contribution in 
 - **Open exploration, not step checklists:** Host `/goal` and Persistent loops audit every line written in the prompt. `long-run` delegates end-states and treats specific datasets or recipes as initial hypotheses the executor can replace with primary evidence — keeping frozen contracts down to 2–3 true scientific or safety boundaries.
 - **First principles & single contribution slot:** Separates the **one slot** carrying real innovation (*interface/harness, core method, training/optimization, or benchmark/data*) from mature public foundations reused everywhere else — zero opaque internal codes (`D1`, `L1'''`) or invented jargon.
 - **Honest compute alignment:** Separates actual pool capacity (`N GPUs × window`) from unit-cost estimates and never silently turns a tight minimum estimate into a small hard GPU-hour cap.
-- **Zero duplication & zero drafter boilerplate:** Deliverables live once in the compact ASCII map, detailed catalogs live in linked project docs, and CLI flags live in [`references/cross-review.md`](skills/long-run/references/cross-review.md) — never repeated twice or padded with generic prompt sermons.
-- **Three-harness execution & cross-CLI protocol:** Separates interactive `/goal` & Persistent host mechanics ([`references/hosts.md`](skills/long-run/references/hosts.md)) from cross-CLI **blind read-only review** vs. **isolated worktree delegated execution** across `Claude Code`, `Codex`, and `Antigravity` ([`references/cross-review.md`](skills/long-run/references/cross-review.md)).
+- **Open on *how*, uncompromising on the capability floor & stop-loss:** Prevents cold-start / post-compaction agents from silently shrinking generative models or multi-entity benchmarks into fast toy surrogates, starving baselines of inputs/tools, grinding falsified branches for hours, or pushing 100+ exploration commits onto `main`.
+- **Goal-aware, full-worktree cross-CLI review & isolated delegation:** Separates host `/goal` & Persistent mechanics ([`references/hosts.md`](skills/long-run/references/hosts.md)) from cross-CLI **conclusion-blind (never goal-blind) full-worktree review** — saved visibly in `reviews/` with binding `HOLD/REJECT` stop-loss gates — and **isolated worktree delegated execution** across `Claude Code`, `Codex`, and `Antigravity` ([`references/cross-review.md`](skills/long-run/references/cross-review.md)).
 
 ## Two Modes & Three Host Engines
 
 | Built-in Reference | When It Loads |
 | --- | --- |
-| [`skills/long-run/SKILL.md`](skills/long-run/SKILL.md) | Always — mainline delivery briefs, read-only alignment, compute transparency, zero-duplication brief + compact ASCII delivery map, and post-run debriefs (~1,100 words). |
-| [`references/exploratory-runs.md`](skills/long-run/references/exploratory-runs.md) | Open-theme / exploratory runs — concrete value anchor, mining local notes for cross-domain mechanisms, pre-registered small discriminating experiments, and cycle-by-cycle map updates. |
-| [`references/hosts.md`](skills/long-run/references/hosts.md) | Three-harness execution matrix — **Codex** (Persistent / `/goal` + `codex exec`), **Claude Code** (`/goal` dialogue-only judge + `claude -p`), and **Antigravity** (`/goal` stop hook + `agy -p`), including unattended permissions and compaction recovery. |
-| [`references/cross-review.md`](skills/long-run/references/cross-review.md) | Cross-CLI protocol across `Claude Code`, `Codex`, and `Antigravity` — heterogeneous pairing matrix, **blind read-only cross-review**, and **isolated worktree delegated execution** with verified CLI templates. |
+| [`skills/long-run/SKILL.md`](skills/long-run/SKILL.md) | Always — post-compaction native-agent framing, read-only alignment, capability floor & stop-loss discipline, compute transparency, zero-duplication brief + post-compaction ASCII dashboard, and debriefs (~1,500 words). |
+| [`references/exploratory-runs.md`](skills/long-run/references/exploratory-runs.md) | Open-theme / exploratory runs (4–8h) — breadth-before-depth gate, whole-menu Review #1, invariance + simple-rival check, hard stop-loss against toy tunneling, and `exp/<run-id>` branch hygiene. |
+| [`references/hosts.md`](skills/long-run/references/hosts.md) | Three-harness execution matrix — **Codex** (Persistent `<persistent_mode>` bias & `/goal` + `codex exec`), **Claude Code** (`/goal` dialogue-only judge + `claude -p`), and **Antigravity** (`/goal` stop hook + `agy -p`). |
+| [`references/cross-review.md`](skills/long-run/references/cross-review.md) | Cross-CLI protocol across `Claude Code`, `Codex`, and `Antigravity` — heterogeneous pairing matrix, **goal-aware full-worktree read-only review** (visible `reviews/` trail + stop-loss veto), and **isolated worktree delegated execution**. |
 
 ## Companion Suite
 
