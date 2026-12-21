@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_ZH.md)
 
-[![Release](https://img.shields.io/badge/Release-v1.1.0-111827)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v1.2.0-111827)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-16A34A)](#quick-start)
 [![Works With](https://img.shields.io/badge/Works%20with-Codex%20%C2%B7%20Claude%20Code%20%C2%B7%20Antigravity-2563EB)](#quick-start)
@@ -15,7 +15,7 @@ Give an overnight agent a vague wish, and it drifts for hours. Hand it a rigid s
 
 - **Align before burning hours or GPUs:** Turns fuzzy ideas into clear deliverables in plain language, and puts your real compute capacity next to realistic cost estimates so you stay in control of spend.
 - **High freedom, zero micromanagement:** Replaces bloated checklists with a short brief focused on end-states and true guardrails — letting strong models challenge weak assumptions and find better paths.
-- **Stays on target all night:** Prevents agents from silently downgrading real tasks into easy toys after context resets, checks simple baselines early, cuts losing branches instead of grinding them, and keeps overnight experiments off `main`.
+- **Stays on target all night — without false stops or wasted hours:** Prevents agents from silently downgrading real tasks into easy toys after context resets, checks simple baselines early, verifies broken configs/interfaces before declaring an idea dead, exits early once settled instead of idling, and keeps overnight experiments and bulky raw artifacts off `main`.
 - **Cross-model reviews that actually work:** Lets Claude Code, Codex, and Antigravity review each other's full repo against your original goal — catching drift early — or safely run isolated subtasks for each other.
 - **Wake up to a one-screen ASCII delivery map:** See what landed, what failed, how much compute was used, and what needs your decision in seconds.
 

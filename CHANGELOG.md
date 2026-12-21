@@ -4,6 +4,15 @@
 
 User-facing release notes for **Long Run (`long-run`)** — an agent skill that helps you delegate 8–24 hour unattended coding and research runs without micromanaging or waking up to drifted work.
 
+## [v1.2.0] — 2026-12-22
+
+Streamlined from first principles (~27% leaner overall) to stop false stops from broken setups, catch made-up settings before launch, and eliminate wasted idle hours.
+
+- **Stops false stops from broken testbeds:** Before declaring an idea dead, agents now check native model configs, interface polarity, raw visual/sample outputs, and whether the change actually fired — fixing pipeline bugs first instead of discarding good ideas (and peer reviewers check both shortcuts and broken setups).
+- **Evidence-first alignment (no guessing & no premature runs):** Checks recent neighbor work before proposing hyperparameters or designs, shows a clear contribution vs. reuse breakdown, and recommends a quick check first when a thesis isn't ready for an overnight run.
+- **No more end-of-window idling:** Authorizes immediate wrap-up and exit once all active routes are validly settled and reviewed, rather than sitting idle to burn the clock.
+- **Cleaner Git & shorter briefs:** Keeps bulky raw logs, images, videos, and large tables out of Git history, consolidates stale experiment branches first, and removes prose-vs-dashboard repetition so even complex multi-stage briefs stay compact and readable.
+
 ## [v1.1.0] — 2026-12-21
 
 Built so overnight runs stay on target even after 10+ context resets — without cutting corners, wasting hours on dead ends, or cluttering your main branch.
