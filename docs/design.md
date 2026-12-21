@@ -16,7 +16,7 @@ Reasons behind the main choices, so that a later editor can tell which parts sti
 
 Two points where the evidence is mixed. Giving parallel agents different starting directions helped clearly in one Anthropic study and made no difference in a later one, so the skill asks for breadth only when the direction is open. Anthropic's guidance calls for a fresh-context reviewer, not necessarily one from another vendor; the skill prefers another vendor because that has worked in these runs, and accepts a fresh session of the same family when none is available.
 
-## How v1.2.0 and This Version Compared
+## How v1.2.0 and v1.3.0 Compared
 
 The same model drafted cases from `evals/cases.yaml` with each version, once per round. Two outside models compared the drafts blind, under shuffled labels. Between rounds, the new version was changed where a criticism held up, so later rounds are not independent of earlier ones.
 

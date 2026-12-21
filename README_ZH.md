@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-[![版本](https://img.shields.io/badge/版本-v1.2.0-111827)](CHANGELOG_ZH.md)
+[![版本](https://img.shields.io/badge/版本-v1.3.0-111827)](CHANGELOG_ZH.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![零依赖](https://img.shields.io/badge/依赖-零第三方依赖-16A34A)](#快速开始)
 [![支持平台](https://img.shields.io/badge/支持平台-Codex%20%C2%B7%20Claude%20Code%20%C2%B7%20Antigravity-2563EB)](#快速开始)
