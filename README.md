@@ -76,7 +76,7 @@ Before running anything, Long Run stays read-only: it lays out your deliverables
 
 ## Works Great With
 
-Pairs naturally with [**Clear-Eyed Skills**](https://github.com/JinPLu/clear-eyed-skills) and `mainline` from [**Teamwork**](https://github.com/JinPLu/teamwork-simplify) for an end-to-end research and engineering workflow:
+Pairs naturally with [**Clear-Eyed Skills**](https://github.com/JinPLu/clear-eyed-skills) and [**Mainline Skill**](https://github.com/JinPLu/mainline-skill) for an end-to-end research and engineering workflow:
 `clear-eyed-reading` (read papers critically) → `clear-eyed-deep-review` (audit your own project) → `mainline` (settle the main direction with you and keep it in one file) → **`long-run`** (delegate multi-hour execution cleanly).
 
 Each one works on its own. If your project has a mainline file, Long Run takes the purpose, the condition for dropping it, and the ruled-out directions from there.

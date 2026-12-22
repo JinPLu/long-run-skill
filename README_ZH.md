@@ -76,7 +76,7 @@ cp -R long-run-skill/skills/long-run /path/to/skills/
 
 ## 配套推荐
 
-与 [**Clear-Eyed Skills**](https://github.com/JinPLu/clear-eyed-skills) 以及 [**Teamwork**](https://github.com/JinPLu/teamwork-simplify) 里的 `mainline` 天然配套，组成完整的科研与工程推进闭环：
+与 [**Clear-Eyed Skills**](https://github.com/JinPLu/clear-eyed-skills) 以及 [**Mainline Skill**](https://github.com/JinPLu/mainline-skill) 天然配套，组成完整的科研与工程推进闭环：
 `clear-eyed-reading`（祛魅读外部论文）→ `clear-eyed-deep-review`（审视自有项目）→ `mainline`（和你一起敲定主线，并写进一个文件）→ **`long-run`**（把定好的方向或探索任务干净地委托给 Agent 过夜执行）。
 
 每个都能单独使用。如果项目里有主线文件，Long Run 会从中取任务目的、放弃条件和已否决的方向。
