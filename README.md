@@ -72,7 +72,7 @@ Before running anything, Long Run stays read-only: it lays out your deliverables
 | [Core Workflow](skills/long-run/SKILL.md) | Pre-run goal & compute alignment, concise overnight briefs, morning ASCII progress maps, and post-run debriefs. |
 | [Research Runs](skills/long-run/references/research-runs.md) | Runs that end in a claim: fair baselines, trustworthy negatives and positives, held-out data, and 4–8 hour scouting when the direction is still open. |
 | [Agent Setup Tips](skills/long-run/references/hosts.md) | What to do before leaving, launch lines, and the limits that stop overnight runs on Codex, Claude Code, and Antigravity. |
-| [Cross-Model Review & Teamwork](skills/long-run/references/cross-review.md) | Pairing Claude Code, Codex, and Antigravity for independent second opinions and safe, isolated subtask handoffs. |
+| [Cross-Model Review & Delegation](skills/long-run/references/cross-review.md) | Pairing Claude Code, Codex, and Antigravity for independent second opinions and safe, isolated subtask handoffs. |
 
 ## Works Great With
 

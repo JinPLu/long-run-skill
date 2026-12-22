@@ -33,7 +33,7 @@ Built so overnight runs stay on target even after 10+ context resets — without
 - **~50% shorter, cleaner prompts:** Cuts boilerplate and stops repeating deliverables twice between the brief and the morning ASCII delivery map.
 - **Stops silent shortcuts & sunk-cost loops:** Prevents agents from downgrading your real model or benchmark into an easy toy, tests simple baselines early, and cuts losing branches instead of grinding them all night.
 - **Cross-model reviews that actually catch drift:** Peer reviews across Claude Code, Codex, and Antigravity now check your full repo against your original goal (not cherry-picked snippets), save readable verdicts, and block unverified conclusions from locking in.
-- **Safe multi-CLI teamwork & clean Git branches:** Clearly separates read-only reviews from isolated code-editing tasks across all three tools, and keeps overnight experiments off `main` and shared team branches.
+- **Safe multi-CLI collaboration & clean Git branches:** Clearly separates read-only reviews from isolated code-editing tasks across all three tools, and keeps overnight experiments off `main` and shared team branches.
 - **Smarter open-ended exploration:** Samples multiple directions first before going deep on one, avoiding hours wasted on the first easy idea.
 
 ## [v1.0.0] — 2026-12-21
