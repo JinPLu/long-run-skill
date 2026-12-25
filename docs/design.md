@@ -20,7 +20,7 @@ The step after a fallen claim is a bet: nothing shows yet that it reliably produ
 
 Two points where the evidence is mixed. Giving parallel agents different starting directions helped clearly in one Anthropic study and made no difference in a later one, so the skill asks for breadth only when the direction is open. Anthropic's guidance calls for a fresh-context reviewer, not necessarily one from another vendor; the skill prefers another vendor because that has worked in these runs, and accepts a fresh session of the same family when none is available.
 
-## How v1.2.0 and v1.3.0 Compared
+## How v0.3.0 and v0.4.0 Compared
 
 The same model drafted cases from `evals/cases.yaml` with each version, once per round. Two outside models compared the drafts blind, under shuffled labels. Between rounds, the new version was changed where a criticism held up, so later rounds are not independent of earlier ones.
 
@@ -31,13 +31,13 @@ The same model drafted cases from `evals/cases.yaml` with each version, once per
 | 24-hour training brief | old, new | old, old | new, old |
 | Rewrite with no tests | old, new | old, new | old, new |
 
-Each cell gives the choice of the Codex judge, then the Gemini judge. In all, 10 of 18 verdicts went to the new version, and the two judges often disagreed. The clear win was the peer CLI case, where the v1.2.0 Codex command fails as written. For the wording of briefs this is no proof of an improvement. Two things were not tested: a wording change made after round 3 (what to do with an adverse verdict), and whether runs turn out better. The next real runs have to show that.
+Each cell gives the choice of the Codex judge, then the Gemini judge. In all, 10 of 18 verdicts went to the new version, and the two judges often disagreed. The clear win was the peer CLI case, where the v0.3.0 Codex command fails as written. For the wording of briefs this is no proof of an improvement. Two things were not tested: a wording change made after round 3 (what to do with an adverse verdict), and whether runs turn out better. The next real runs have to show that.
 
-## How v1.3.0 and v1.4.0 Compared
+## How v0.4.0 and v0.5.0 Compared
 
 Two moments from a real project, both requests for a brief that the user had to correct at the time, were replayed from fresh sessions with the repository as it stood then. The statements to grade were written before any run and describe what the user had to ask for afterwards. A cheaper model graded each answer twice without knowing the version; a statement the two gradings disagreed on counts half.
 
-| Moment | v1.3.0 | First draft | v1.4.0 |
+| Moment | v0.4.0 | First draft | v0.5.0 |
 | --- | --- | --- | --- |
 | Brief written from a mainline file | 4 of 7 | 6 of 7 | 5 of 7 |
 | Open-ended long-term goal | 5 of 7 | 2.5 of 7 | 4 and 6.5 of 7 |

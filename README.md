@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_ZH.md)
 
-[![Release](https://img.shields.io/badge/Release-v1.4.0-111827)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v0.5.0-111827)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-16A34A)](#quick-start)
 [![Works With](https://img.shields.io/badge/Works%20with-Codex%20%C2%B7%20Claude%20Code%20%C2%B7%20Antigravity-2563EB)](#quick-start)

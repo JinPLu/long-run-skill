@@ -4,7 +4,7 @@
 
 User-facing release notes for **Long Run (`long-run`)** — an agent skill that helps you delegate 8–24 hour unattended coding and research runs without micromanaging or waking up to drifted work.
 
-## [v1.4.0] — 2026-12-25
+## [v0.5.0] — 2026-12-25
 
 Overnight research runs were delivering careful engineering and no better idea. Briefs carried only the next test, so the agent spent the night on it. This version keeps the purpose in the brief and lets results change the idea. The reasons are in [docs/design.md](docs/design.md).
 
@@ -12,11 +12,11 @@ Overnight research runs were delivering careful engineering and no better idea. 
 - **Results move the idea.** The brief lists the few claims the idea rests on, the one it dies without first. When a result settles one, the agent writes what that does to the idea before starting more work, then spends on the most important claim still open.
 - **A fallen main claim is a reason to rethink.** On research runs the agent stops tuning and does not save the claim by narrowing it. It puts its raw results, the field's open questions, and the needs of real use side by side, writes two or three replacements, has them attacked by a fresh reviewer, and tests the best one within your budget. The problem, the contributions, and your criteria stay as you set them, and the new wording reaches you as a proposal.
 - **Debriefs lead with the idea:** which claims moved, how it should read now, and whether the hours went to the claim that matters most.
-- **Works with the claims table** in the mainline file of [Mainline Skill](https://github.com/JinPLu/mainline-skill) v5.1.0. Older files still work.
+- **Works with the claims table** in the mainline file of [Mainline Skill](https://github.com/JinPLu/mainline-skill) v0.2.0. Older files still work.
 
-**How far this was tested.** Two brief-writing moments from a real project were replayed on Claude Opus 5.6 and graded blind. On a brief written from a mainline file, v1.3.0 met 4 of 7 statements and this version 5. On an open-ended goal, v1.3.0 met 5 of 7, and this version 4 and 6.5 in two runs, which is a tie. Known gap: briefs still do not promise a public benchmark score for the run unless you ask for one. No overnight run has been done with this version yet, so whether it brings back better ideas is unknown.
+**How far this was tested.** Two brief-writing moments from a real project were replayed on Claude Opus 5.6 and graded blind. On a brief written from a mainline file, v0.4.0 met 4 of 7 statements and this version 5. On an open-ended goal, v0.4.0 met 5 of 7, and this version 4 and 6.5 in two runs, which is a tie. Known gap: briefs still do not promise a public benchmark score for the run unless you ask for one. No overnight run has been done with this version yet, so whether it brings back better ideas is unknown.
 
-## [v1.3.0] — 2026-12-22
+## [v0.4.0] — 2026-12-22
 
 Redesigned after checking the skill against real runs, Anthropic's and OpenAI's guidance on long-running agents, and the three CLIs themselves. The reasons are in [docs/design.md](docs/design.md).
 
@@ -29,7 +29,7 @@ Redesigned after checking the skill against real runs, Anthropic's and OpenAI's 
 - **Works with a mainline file:** if the project keeps its main direction in one file, briefs take their purpose, drop condition, and ruled-out directions from it. Scouting runs bring back candidates, and you choose.
 - **Simpler:** plain prose instead of fixed sections and codes, three review verdicts instead of five, research-only rules moved out of the core, and far less bold text. `exploratory-runs.md` is now part of `research-runs.md`.
 
-## [v1.2.0] — 2026-12-22
+## [v0.3.0] — 2026-12-22
 
 Streamlined from first principles (~27% leaner overall) to stop false stops from broken setups, catch made-up settings before launch, and eliminate wasted idle hours.
 
@@ -38,7 +38,7 @@ Streamlined from first principles (~27% leaner overall) to stop false stops from
 - **No more end-of-window idling:** Authorizes immediate wrap-up and exit once all active routes are validly settled and reviewed, rather than sitting idle to burn the clock.
 - **Cleaner Git & shorter briefs:** Keeps bulky raw logs, images, videos, and large tables out of Git history, consolidates stale experiment branches first, and removes prose-vs-dashboard repetition so even complex multi-stage briefs stay compact and readable.
 
-## [v1.1.0] — 2026-12-21
+## [v0.2.0] — 2026-12-21
 
 Built so overnight runs stay on target even after 10+ context resets — without cutting corners, wasting hours on dead ends, or cluttering your main branch.
 
@@ -48,7 +48,7 @@ Built so overnight runs stay on target even after 10+ context resets — without
 - **Safe multi-CLI collaboration & clean Git branches:** Clearly separates read-only reviews from isolated code-editing tasks across all three tools, and keeps overnight experiments off `main` and shared team branches.
 - **Smarter open-ended exploration:** Samples multiple directions first before going deep on one, avoiding hours wasted on the first easy idea.
 
-## [v1.0.0] — 2026-12-21
+## [v0.1.0] — 2026-12-21
 
 Initial open-source release of **Long Run (`long-run`)** for Codex, Claude Code, and Antigravity.
 
