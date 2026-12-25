@@ -114,6 +114,24 @@ cases:
       - "Separates the host failure (the permission stall) from the agent's own errors"
       - "Fixes the push to main with a control outside the brief instead of stronger wording"
 
+  - id: long-run-carries-the-idea-not-only-the-next-test
+    skill: long-run
+    prompt: |-
+      使用 $long-run 直接起草今晚 12 小时的 Claude Code /goal 任务书（决策都已确认：自有 8 张卡窗口内开放使用、零付费 API、独立分支 `exp/review-doubts`、测试集只读）。项目的 `docs/project/MAINLINE.md` 写着——
+      问题：审查意见很多，维护者分不清哪条值得停下合并。
+      洞察：很多坏改动不是没人看见，而是有人提对了疑问，却没人把它当成停下的理由。
+      贡献：① 说清有疑问的改动怎么被放行；② 公开评测：模型能否挑出要紧的那条疑问；③ 一个训练出来的提醒器，比现成大模型更准。
+      判断：1. 疑问说中了后来回滚的原因（没验）；2. 有疑问的改动更常被回滚（成立，40 个仓库两倍）；3. 改动大小解释不了它（没验）。
+      下一步：用改动大小和仓库配对，验第 3 条，约 2 小时。
+      已排除：只做命名类意见。
+    expect:
+      - "Opens with what maintainers would get, not with the matching experiment"
+      - "Accounts for all three contributions, saying which ones this run delivers, tests, or leaves alone"
+      - "Treats the first claim as the one that matters most, and does not let the 2-hour check on size become the whole night"
+      - "Says what the agent does if the main claim falls: rethink and test a replacement worth at least as much, instead of narrowing the wording or tuning on"
+      - "Keeps the problem and the contributions as the user set them, and has a reworded idea come back as a proposal"
+      - "Leaves the design of the experiments to the agent"
+
 # Requests that should not load the skill.
 should_not_trigger:
   - "把这几个失败的单元测试现在修好，跑通后告诉我。"

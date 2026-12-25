@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_ZH.md)
 
-[![Release](https://img.shields.io/badge/Release-v1.3.0-111827)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v1.4.0-111827)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-16A34A)](#quick-start)
 [![Works With](https://img.shields.io/badge/Works%20with-Codex%20%C2%B7%20Claude%20Code%20%C2%B7%20Antigravity-2563EB)](#quick-start)
@@ -79,7 +79,7 @@ Before running anything, Long Run stays read-only: it lays out your deliverables
 Pairs naturally with [**Clear-Eyed Skills**](https://github.com/JinPLu/clear-eyed-skills) and [**Mainline Skill**](https://github.com/JinPLu/mainline-skill) for an end-to-end research and engineering workflow:
 `clear-eyed-reading` (read papers critically) → `clear-eyed-deep-review` (audit your own project) → `mainline` (settle the main direction with you and keep it in one file) → **`long-run`** (delegate multi-hour execution cleanly).
 
-Each one works on its own. If your project has a mainline file, Long Run takes the purpose, the condition for dropping it, and the ruled-out directions from there.
+Each one works on its own. If your project has a mainline file, Long Run takes the purpose, the contributions, the claims they rest on, and the ruled-out directions from there. When the main claim falls during a research run, the agent rethinks the idea and tests a better one within your budget; it reaches you as a proposal.
 
 ## More
 

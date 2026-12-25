@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-[![版本](https://img.shields.io/badge/版本-v1.3.0-111827)](CHANGELOG_ZH.md)
+[![版本](https://img.shields.io/badge/版本-v1.4.0-111827)](CHANGELOG_ZH.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![零依赖](https://img.shields.io/badge/依赖-零第三方依赖-16A34A)](#快速开始)
 [![支持平台](https://img.shields.io/badge/支持平台-Codex%20%C2%B7%20Claude%20Code%20%C2%B7%20Antigravity-2563EB)](#快速开始)
@@ -79,7 +79,7 @@ cp -R long-run-skill/skills/long-run /path/to/skills/
 与 [**Clear-Eyed Skills**](https://github.com/JinPLu/clear-eyed-skills) 以及 [**Mainline Skill**](https://github.com/JinPLu/mainline-skill) 天然配套，组成完整的科研与工程推进闭环：
 `clear-eyed-reading`（祛魅读外部论文）→ `clear-eyed-deep-review`（审视自有项目）→ `mainline`（和你一起敲定主线，并写进一个文件）→ **`long-run`**（把定好的方向或探索任务干净地委托给 Agent 过夜执行）。
 
-每个都能单独使用。如果项目里有主线文件，Long Run 会从中取任务目的、放弃条件和已否决的方向。
+每个都能单独使用。如果项目里有主线文件，Long Run 会从中取任务目的、贡献、它们靠哪些判断撑着，以及已否决的方向。科研长跑里最要紧的判断倒了时，Agent 会在你批准的预算内重新想、再验一个更好的想法，并以提议的形式交给你。
 
 ## 更多信息
 

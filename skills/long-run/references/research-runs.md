@@ -15,13 +15,22 @@ For benchmark results, method comparisons, ablations, and research findings. Use
 - **Meet the simple rival early.** The strongest simple alternative, including a stronger model with no training, gets the same inputs, tools, retries, and compute. A tie or a loss is cheap to learn at the start.
 - **Before believing a negative,** check the setup: official configuration, resolution, schedule, and sign conventions; raw samples or images looked at; the intervention measurably active; the checker right on a few known cases. Repair and rerun if any of these fail.
 - **Before believing a positive,** look for the shortcut: leaked labels, picked seeds, a metric quirk, a baseline given less. The best of many noisy tries is biased upward, so rerun the winner with fresh seeds and on data or a model it was never tuned on, and report how many variants were tried. Lead with the end result and its counts; a significant proxy does not rescue a tie.
-- **Stop cleanly.** When a sound setup shows a loss or a tie on development data, stop tuning that route, leave held-out data untouched, record why, and move to the next idea or report the negative.
+- **Stop cleanly.** When a sound setup shows a loss or a tie on development data, stop tuning that route, leave held-out data untouched, record why, and treat the claim as settled.
+
+## When a Claim Is Settled
+
+A run that only tunes ends with a smaller claim than it started with. Put the points below in the brief in a sentence or two, with the path to this file if the executor can read it.
+
+- **After each deciding result,** write three lines before starting more work: what it shows, how the idea reads now, and which claim comes next and why. Charge engineering to the claim it serves. If two pieces in a row moved no claim, stop and choose again.
+- **When the main claim falls on a sound setup,** do not tune on, and do not save it by narrowing the wording. Put three things side by side: what this run's raw results and failures show that the idea did not expect; what the field disagrees about or has left unanswered, read first-hand, closest work included; and what real use needs, reasoned from how the thing would be deployed and why today's approach has to fail there. A new question sits where they meet. One drawn only from the run's own failures usually repairs the setup.
+- **Write two or three replacements,** each in one sentence with what people would get from it. Drop any worth less than the original and any that only fixes this setup. Have a fresh reviewer attack the rest and look for work that has already done it, then give the best one its cheapest real test within the remaining budget.
+- **Leave the user's part alone.** The problem, the contributions, and the criteria stay as set. A reworded idea is reported as a proposal, beside the old wording and the result that felled it. "Found nothing worth putting in its place" is a valid ending.
 
 ## When the Direction Is Still Open
 
 This is bounded scouting that ends in a choice for the user, not open-ended automated research. Four to eight hours is a sensible default, with a human choice before anything longer. If earlier scouting rounds already came back empty, more probing is unlikely to help; agree on one concrete bet with the user instead.
 
-- **Anchor on value.** Say who would care about the answer and where the best existing work falls short. "Best-paper level" cannot steer a decision. Leave the themes open and keep the model and task class fixed.
+- **Anchor on value.** Look for themes where real use, the field's open questions, and results already in hand meet. Say who would care about the answer and where the best existing work falls short. "Best-paper level" cannot steer a decision. Leave the themes open and keep the model and task class fixed.
 - **Go wide before deep.** Left alone, agents settle on the same familiar family of methods and dig into the first thing that works. Start several directions that really differ, give each the cheapest real test, and check past notes for ones already ruled out. Drop a direction for evidence, not because it reads as weak.
 - **Review the whole set** ([cross-review.md](cross-review.md)) before narrowing to one.
 - **Then change something.** Once a gap looks real, test a small mechanism or training change on it; more read-outs of frozen models rarely settle a thesis.

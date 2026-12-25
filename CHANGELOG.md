@@ -4,6 +4,18 @@
 
 User-facing release notes for **Long Run (`long-run`)** — an agent skill that helps you delegate 8–24 hour unattended coding and research runs without micromanaging or waking up to drifted work.
 
+## [v1.4.0] — 2026-12-25
+
+Overnight research runs were delivering careful engineering and no better idea. Briefs carried only the next test, so the agent spent the night on it. This version keeps the purpose in the brief and lets results change the idea. The reasons are in [docs/design.md](docs/design.md).
+
+- **Starts from what people get.** The first reply, the brief, and the dashboard say what someone can use afterwards, who uses it, and which contribution it serves. Contributions this run leaves alone are named too.
+- **Results move the idea.** The brief lists the few claims the idea rests on, the one it dies without first. When a result settles one, the agent writes what that does to the idea before starting more work, then spends on the most important claim still open.
+- **A fallen main claim is a reason to rethink.** On research runs the agent stops tuning and does not save the claim by narrowing it. It puts its raw results, the field's open questions, and the needs of real use side by side, writes two or three replacements, has them attacked by a fresh reviewer, and tests the best one within your budget. The problem, the contributions, and your criteria stay as you set them, and the new wording reaches you as a proposal.
+- **Debriefs lead with the idea:** which claims moved, how it should read now, and whether the hours went to the claim that matters most.
+- **Works with the claims table** in the mainline file of [Mainline Skill](https://github.com/JinPLu/mainline-skill) v5.1.0. Older files still work.
+
+**How far this was tested.** Two brief-writing moments from a real project were replayed on Claude Opus 5.6 and graded blind. On a brief written from a mainline file, v1.3.0 met 4 of 7 statements and this version 5. On an open-ended goal, v1.3.0 met 5 of 7, and this version 4 and 6.5 in two runs, which is a tie. Known gap: briefs still do not promise a public benchmark score for the run unless you ask for one. No overnight run has been done with this version yet, so whether it brings back better ideas is unknown.
+
 ## [v1.3.0] — 2026-12-22
 
 Redesigned after checking the skill against real runs, Anthropic's and OpenAI's guidance on long-running agents, and the three CLIs themselves. The reasons are in [docs/design.md](docs/design.md).
