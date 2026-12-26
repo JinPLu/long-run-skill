@@ -1,50 +1,45 @@
-# Outside Review and Delegation Across CLIs
+# Working Across CLIs
 
-Contents: [why and when](#why-and-when) · [the question file](#the-question-file) · [handling the verdict](#handling-the-verdict) · [review commands](#review-commands) · [delegating a slice of work](#delegating-a-slice-of-work)
+Choose the mode by the question. Keep permissions separate. Use only approved tools, data sharing and spend. For a different vendor, pair Codex with Claude or Gemini, Claude with Codex or Gemini, and Gemini with Codex or Claude. Check the model behind the CLI, since Antigravity can also serve Claude.
 
-## Why and When
+## 1. Open Cross-Design
 
-Agents grade their own work generously. A reader with a fresh context, who sees the files and not the author's reasoning, catches what the author talked itself into. A model from another vendor also brings different blind spots, so prefer one:
+Use this when the choice of approach is open.
 
-- Running in Codex: use `claude`, or `agy` with a `gemini-*` model.
-- Running in Claude Code: use `codex`, or `agy` with a `gemini-*` model (`agy` also serves Claude models, which would not be an outside view).
-- Running in Antigravity on Gemini: use `codex` or `claude`.
+- **Round one.** Give each designer only the user's goal and paths to primary code, samples and data. Withhold preferred methods, candidate lists, prior conclusions and other designers' answers. Ask for independent proposals, evidence and uncertainties in their own format. No verdict template.
+- **Access.** Keep the main project read-only. Give each designer a separate writable `scratch/` directory outside it. Allow search, subagents and read-only analysis scripts within the approved scope. Keep bulky notes there and return only decisive references and trade-offs. Reserve the restrictive review commands below for blind review.
+- **Round two.** Exchange proposals only after independent drafts exist. Ask each designer to test the other's assumptions and identify blind spots. Open the deciding evidence yourself, summarize disagreements and recommend a choice for the user to decide. Design feedback does not count as either blind review.
 
-If no other vendor is reachable, use a fresh session of the same family and label it so. If nothing works, mark the result `UNREVIEWED`, carry on with work that does not depend on it, and leave the final call to the user as provisional. Do not retry past a network-isolated sandbox.
+## 2. Blind Review
 
-Review twice: before most of the budget goes into one route (when choosing between directions, over the whole set of candidates), and over the results the final conclusion rests on. A deciding result that arrives after the last review is unreviewed. Call the reviewer from the main session, where the decision gets made.
+Review twice from a fresh context, before committing most resources to a route (include all candidates) and before drawing final conclusions. Review new decisive results that arrive later. Prefer another vendor. If unavailable, label a fresh same-family review explicitly. If nobody can review, report the affected claims as provisional and continue independent work. Respect network isolation.
 
-## The Question File
+### Question and evidence
 
-Write `question.md` in a visible `reviews/<round>/` folder. Include:
-
-1. The original brief, word for word. The reviewer should know the goal.
-2. Absolute paths to the worktree, key files, raw logs, and raw numbers. The reviewer may have no shell to search with, and it should judge the code and artifacts, not a write-up of them.
-3. No verdict, preferred explanation, or praise of your own. The reviewer should not know what you hope to hear.
-4. The questions:
+The main session prepares `reviews/<round>/question.md` with the frozen brief verbatim, neutral questions for each claim, and absolute paths to the worktree, decisive files, samples and raw results. Withhold the author's verdict, reasoning, live dashboard and earlier reviews. Use strictly read-only access. Ask:
 
 ```text
-Read the files yourself. Do not edit, run experiments, or delegate.
-1. Does the work answer the brief, or an easier version of it? Look for a smaller
-   model or task, a changed benchmark, baselines given less, or a gamed metric.
-2. Could any negative result come from a broken setup? Look for a wrong configuration,
-   flipped polarity, a change that never took effect, or a faulty checker.
-3. What is the strongest other explanation, and the smallest check that would settle it?
-Report only what would change the conclusion or break the brief, each with file:line.
-Skip style. Say what you could not open.
-Last line: VERDICT: PASS (conclusion holds), FIX (setup or evidence is broken; say what),
-or REJECT (evidence does not support the conclusion).
+Read the primary files yourself. Do not edit, experiment or delegate.
+For each claim, check the original scope, fair comparisons and whether the
+setup and evaluator actually worked. What alternative explanation survives?
+Give only findings that could change the answer and the smallest deciding check.
+List files opened with file:line or sample IDs and say what you could not open.
+End each claim with one line, choosing one status and giving its reason.
+VERDICT: <claim ID> PASS | FIX | REJECT | UNVERIFIED — <evidence or gap>
 ```
 
-The "only what would change the conclusion" line matters: a reviewer asked to find problems always finds some, and fixing all of them bloats the work.
+### Decide per claim
 
-## Handling the Verdict
+Check coverage against the question. Verify that each decisive file was actually opened using read traces when available and specific observations checked against the source. A path list, successful exit or verdict line alone proves nothing. Retry an empty or incomplete review only if the obstacle can be resolved. Keep the question, raw reply, model, time and adjudication together and link them from the dashboard.
 
-First make sure there was a review. A CLI can exit 0 with an empty answer, so check that the file contains a `VERDICT:` line, and rerun it if not.
+- `PASS` supports this claim within the tested scope.
+- `FIX` identifies a repairable setup or evidence defect. Fix and rerun affected checks, or answer with primary evidence before relying on the result, even a negative one.
+- `REJECT` means the evidence contradicts or fails to support the claim. Withdraw it unless contrary evidence resolves the finding.
+- `UNVERIFIED` covers missing access, missing verdicts and unresolved evidence. Record the gap. Never transfer a pass to another claim.
 
-Then treat each finding as a claim to check in the primary files. `FIX` means repair and rerun before drawing any conclusion, a negative one included. After `FIX` or `REJECT`, the claim stays open until it is fixed or answered in the same folder with first-hand evidence; argument alone does not close it. If you and the reviewer still disagree, run the smallest deciding experiment, or put the disagreement under "For you" in the dashboard. Keep the question, raw answer, model name, and time together, and link the folder from the dashboard.
+**Meta-review.** After 2–3 consecutive `FIX` rounds on the same evaluator flaw or faulty premise, stop local patches. Compare the rounds once against the original question, raw cases and prior repairs. Explain the common cause, which results it invalidates and what evidence could settle it. Mark the claim `UNVERIFIED` or redesign the experiment within scope and require fresh evidence. Put any change to the user's question or criteria to them. Shift remaining budget to independent claims.
 
-## Review Commands
+### Blind review commands
 
 Checked on 2026-12-22 with Claude Code 2.1.354, Codex 0.179.0, and agy 1.6.1. Flags change, so confirm with `--help`. Older macOS has no `timeout`; use `gtimeout` from coreutils. All three give the reviewer read access only. `env -u` keeps the call on the subscription login instead of a metered key, for that command only. Large repositories have needed more than 15 minutes; listing key paths in the question helps more than a longer timeout.
 
@@ -76,16 +71,11 @@ timeout 1200 agy -p "$(cat "$REVIEW/question.md")" --model "$GEMINI_MODEL" \
   --add-dir "$WORKTREE" --add-dir "$RAW_LOGS" \
   --settings '{"permissions":{"allow":["read_file(*)"],"deny":["write_file(*)","command(*)","mcp(*)"]}}' \
   > "$REVIEW/agy.md"
-
-# Did a review actually come back?
-for f in "$REVIEW"/{claude,codex,agy}.md; do
-  [ -e "$f" ] && { grep -q 'VERDICT:' "$f" || echo "no review in $f"; }
-done
 ```
 
-## Delegating a Slice of Work
+## 3. Delegating a Slice
 
-Hand over only a self-contained slice with a clear file boundary and its own test. `task.md` states the scope, the acceptance test, the files that are off limits, and "do not commit". The peer works in its own worktree so that two writers never share files.
+Hand over only a self-contained slice with a clear file boundary and its own test. `task.md` states the purpose, claim, scope, acceptance test, off-limits files and "do not commit". When file boundaries are disjoint on a single-branch repo, run in the main checkout and commit only owned paths (`git commit -- <paths>`); create a temporary worktree only when concurrent writers could collide, and absorb and remove it immediately once the slice lands.
 
 ```bash
 # Absolute paths: PEER=<...>/wt-slice  OUT=<...>/delegated/slice
@@ -106,4 +96,4 @@ env -u OPENAI_API_KEY timeout 1200 codex exec --approve-for-me \
   --mode auto --sandbox --print-timeout 19m > "$OUT/agy.md" )
 ```
 
-Read `git -C "$PEER" status --short` and the full diff, and run the acceptance test yourself. Then commit in the peer worktree and merge into the run branch. Clean up with `git worktree remove "$PEER"` and `git branch -d exp/slice`. Both refuse while work has not been taken over; look at why before reaching for a force option.
+Read `git -C "$PEER" status --short` and the full diff, and run the acceptance test yourself. Commit in the peer worktree, merge back into the main branch at once, and remove both the worktree (`git worktree remove "$PEER"`) and temporary branch (`git branch -d exp/slice`) in the same step so extra worktrees and branches never accumulate. Both commands refuse while work is unmerged; inspect why before forcing.

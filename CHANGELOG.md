@@ -4,6 +4,16 @@
 
 User-facing release notes for **Long Run (`long-run`)** — an agent skill that helps you delegate 8–24 hour unattended coding and research runs without micromanaging or waking up to drifted work.
 
+## [v0.6.0] — 2026-12-26
+
+Each run now has a `TASK.md` with a replaceable recovery header of up to 600 visible characters above the frozen brief and dashboard. On resume, check the commit, processes and artifact versions. Repeat checks only for missing, stale or suspect evidence.
+
+- Keep the task path, proof and cutoff in a short `/goal` line. The [preflight script](skills/long-run/scripts/check_goal.py) checks placeholders and lengths, defaults to 800 characters and blocks 4,000 or more. Confirm the goal actually activated after launch.
+- Designers propose independently and critique each other's ideas before you choose. Code delegation uses a separate worktree. Both blind reviews judge each claim separately. After 2–3 consecutive `FIX` rounds on the same evaluator or premise flaw, stop patching and review the common cause once.
+- Compare the finished product with accepted and known-bad examples in real use before scaling up. Use uncalibrated proxy scores for diagnosis only.
+
+**Testing.** `python3 scripts/check_repo.py`, `git diff --check` and the positive and negative cases in `python3 evals/test_check_goal.py` passed. No new overnight statistics are available for this release.
+
 ## [v0.5.0] — 2026-12-25
 
 Overnight research runs were delivering careful engineering and no better idea. Briefs carried only the next test, so the agent spent the night on it. This version keeps the purpose in the brief and lets results change the idea. The reasons are in [docs/design.md](docs/design.md).

@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_ZH.md)
 
-[![Release](https://img.shields.io/badge/Release-v0.5.0-111827)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v0.6.0-111827)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-16A34A)](#quick-start)
 [![Works With](https://img.shields.io/badge/Works%20with-Codex%20%C2%B7%20Claude%20Code%20%C2%B7%20Antigravity-2563EB)](#quick-start)
@@ -15,9 +15,9 @@ Give an overnight agent a vague wish, and it drifts for hours. Hand it a rigid s
 
 - **Align before burning hours or GPUs:** Turns fuzzy ideas into clear deliverables in plain language, and puts your real compute capacity next to realistic cost estimates so you stay in control of spend.
 - **High freedom, zero micromanagement:** Replaces bloated checklists with a short brief focused on end-states and true guardrails — letting strong models challenge weak assumptions and find better paths.
-- **Stays on target all night — without false stops or wasted hours:** Prevents agents from silently downgrading real tasks into easy toys after context resets, checks simple baselines early, verifies broken configs/interfaces before declaring an idea dead, exits early once settled instead of idling, and keeps overnight experiments and bulky raw artifacts off `main`.
+- **Resume from the right state.** Each run has its own `TASK.md`. Read the recovery header (up to 600 visible characters), check the commit, jobs and artifacts, and repeat only the checks that need it.
 - **Fewer nights lost to the setup:** Tells you what to check before you leave for your agent and host, such as permissions, a machine that stays awake, and jobs that wake the agent when they finish, and which guardrails to enforce instead of just asking for them.
-- **Cross-model reviews that actually work:** Lets Claude Code, Codex, and Antigravity review each other's full repo against your original goal — catching drift early — or safely run isolated subtasks for each other.
+- **Match the collaboration to the task.** Compare independent proposals before you choose, review each claim against primary evidence, or delegate code in a separate worktree with an acceptance test.
 - **Wake up to a one-screen ASCII delivery map:** See what landed, what failed, how much compute was used, and what needs your decision in seconds.
 
 ## Quick Start
@@ -58,6 +58,8 @@ Then invoke `/long-run` (in Claude Code, Antigravity, Cursor) or `$long-run` (in
 # Morning debrief (find out why a run drifted)
 /long-run Debrief last night's progress file and tell me whether the gap was the brief, project docs, or execution
 ```
+
+At handoff, keep the frozen brief and dashboard in `TASK.md`. [Preflight](skills/long-run/scripts/check_goal.py) the task and a launch line of at most 800 characters. Follow the [host notes](skills/long-run/references/hosts.md) to confirm the intended goal is active before leaving.
 
 ## See It in Action
 

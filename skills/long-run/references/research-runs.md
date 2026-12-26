@@ -4,6 +4,7 @@ For benchmark results, method comparisons, ablations, and research findings. Use
 
 ## Before the Run
 
+- **Fix the references before scaling up.** For work people will watch or use, save accepted examples and known failures, why each was judged that way, and the actual playback or use conditions. Compare a pilot deliverable directly with both sets in those conditions. If references are missing, establish them before claiming an improvement.
 - **Place the contribution.** Read the closest recent public work first-hand before proposing a design. Then show the user, in the alignment reply, one line per part of the work: which public work it reuses, or that it is the new part. For machine learning the parts are usually harness, model, training, and data and benchmark. Keep one new part, two at most, or nobody can tell which one worked. Write "unknown" where you could not check. Name variants as `base + what changed`.
 - **Protect the question.** Name what must stay for the answer to matter: the model and task class, the public benchmark as published, a model that actually has the mechanism being tested. Probes and diagnostics inform the answer and do not replace it.
 - **Scope the purity rules.** Say where each applies. "No simulator state at inference, because the real robot has none" leaves training rewards and offline diagnosis free to use it. "No simulator state" does not.
@@ -11,6 +12,7 @@ For benchmark results, method comparisons, ablations, and research findings. Use
 
 ## During the Run
 
+- **Check the finished product.** Play the full output or perform the intended task alongside the fixed references under the same conditions. Record direct comparisons, including regressions. Until diagnostic or subtask scores agree with people's judgments on final outputs, use them only to locate problems. A higher frame score alone cannot show that a sequence looks better in motion.
 - **Write the prediction down first.** Before a deciding experiment, commit what result would change the conclusion, so the method is not explained to fit the outcome.
 - **Meet the simple rival early.** The strongest simple alternative, including a stronger model with no training, gets the same inputs, tools, retries, and compute. A tie or a loss is cheap to learn at the start.
 - **Before believing a negative,** check the setup: official configuration, resolution, schedule, and sign conventions; raw samples or images looked at; the intervention measurably active; the checker right on a few known cases. Repair and rerun if any of these fail.
@@ -32,6 +34,6 @@ This is bounded scouting that ends in a choice for the user, not open-ended auto
 
 - **Anchor on value.** Look for themes where real use, the field's open questions, and results already in hand meet. Say who would care about the answer and where the best existing work falls short. "Best-paper level" cannot steer a decision. Leave the themes open and keep the model and task class fixed.
 - **Go wide before deep.** Left alone, agents settle on the same familiar family of methods and dig into the first thing that works. Start several directions that really differ, give each the cheapest real test, and check past notes for ones already ruled out. Drop a direction for evidence, not because it reads as weak.
-- **Review the whole set** ([cross-review.md](cross-review.md)) before narrowing to one.
+- **Review the whole set** before narrowing to one. Use [open cross-design](cross-review.md) to generate alternatives independently, then blind review to test the claims.
 - **Then change something.** Once a gap looks real, test a small mechanism or training change on it; more read-outs of frozen models rarely settle a thesis.
 - **Bring back candidates, not a decision.** A recommended direction with its evidence, the runner-up, what was ruled out and why, and the first experiment of the next run. "None of these is worth it" is a valid result. The user picks, and only then does the project's main-direction file change, if there is one.

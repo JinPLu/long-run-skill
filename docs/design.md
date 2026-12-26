@@ -1,6 +1,19 @@
 # Why the Skill Is Built This Way
 
-Reasons behind the main choices, so that a later editor can tell which parts still earn their place. "Runs" means the maintainers' own overnight runs from December 2026, described without private detail. External sources were read on 2026-12-22, and the ones on moving the idea on 2026-12-25.
+These choices draw on the maintainers' December 2026 runs, described without private details. Earlier sources were read on December 22 and 25. The host and evaluation guidance for v0.6.0 was checked on December 26.
+
+## What changed in v0.6.0
+
+| Observation | Design choice | Related guidance |
+| --- | --- | --- |
+| A headless design exchange across CLIs consumed over a million characters and triggered repeated automatic compaction. | Give designers room to search independently, keep bulk output in scratch space and return only the deciding evidence. Each run gets a replaceable recovery header in its own `TASK.md`. Check the commit, jobs and artifact versions before repeating work. | [Claude context windows][context] and [SessionStart][hooks] explain when context changes and how to restore it. [Codex hooks][codex-hooks] ignore plain output at compaction. [Antigravity][compact] supports a focused checkpoint. |
+| A long launch request at the 4,000-character boundary silently failed to activate a goal. | Keep the frozen brief on disk. Check the entire launch line and require an active status for the intended goal. | [Claude's goal documentation][goal] allows up to 4,000 characters for the condition and describes the active indicator. Counting the prefix and rejecting equality gives a safety margin. Silent failure was a local observation. |
+| More than 20 rounds of review and repair kept exposing the same weakness in the evaluator or premise. No one reconsidered the claim as a whole. | Separate open design from blind review. Judge each claim independently. After 2–3 consecutive fixes for the same cause, review the evidence together once, withhold the conclusion or redesign the test, and spend elsewhere. | [Anthropic's evaluation guide][evals] recommends checking actual trials for grading errors. The stopping rule is a local choice. |
+| Diagnostic scores passed while the finished output looked worse in playback. | Fix accepted and known-bad examples before scaling up. Compare the final product under real conditions and check whether proxy scores predict user preference. | [Evaluation guidance][evals] describes calibrating graders against human judgments, including for video editing. |
+
+The 600-character header and 800-character launch budget are working defaults. The preflight checks text only. We have no new overnight sample measuring how these changes affect completion or quality.
+
+## Earlier choices
 
 | Choice | Evidence from runs | Outside evidence |
 | --- | --- | --- |
@@ -8,7 +21,7 @@ Reasons behind the main choices, so that a later editor can tell which parts sti
 | The agent gets a check it can run, shown to fail on bad work | Faulty checkers and settings passed for scientific negatives in two runs. | A run that can test itself keeps going without a person ([Claude Code best practices][bp]). A nearly perfect verifier mattered most in unattended work ([C compiler][cc]). |
 | Costly boundaries are enforced outside the brief | Two runs pushed 60 to 113 commits to a shared branch. A later run committed 36 MB of raw files. | Prompt text cannot guarantee a rule; deny rules, hooks, and branch protection can ([best practices][bp]). Limits stated only in chat can be lost at compaction ([permission modes][pm]). Held-out data was isolated with separate system accounts ([alignment researchers][aar]). |
 | "Nobody will answer" is spelled out, with real endings named | A finished run idled for three hours waiting for the clock. | Naming the wrong endings and the right ones reduces early stops ([Opus 5.5 guide][o55]). Codex pauses a goal when it needs a decision ([long-running work][codex]). |
-| Status is tied to evidence, with one progress file | Long Codex runs were compacted 10 to 23 times. | Checking each claim against a tool result nearly removed invented progress ([Fable 5 guide][f5]). Failed approaches belong in the notes, or they get retried ([long-running Claude][lrc]). |
+| Status is tied to evidence, with one task file per run | Long Codex runs were compacted 10 to 23 times. | Checking each claim against a tool result nearly removed invented progress ([Fable 5 guide][f5]). Failed approaches belong in the notes, or they get retried ([long-running Claude][lrc]). |
 | Someone else reviews the real files, and the review itself is verified | Reviewers who read the evidence found relabeled experiments. One CLI returned success with an empty review, and this was reproduced. | Separate evaluators beat self-critique and still need tuning, because they talk themselves into approving ([harness design][hd]). A reviewer told to find gaps always finds some ([best practices][bp]). |
 | Winners are rerun, and held-out data is kept out of reach | A tied end result was reported as a win through a proxy measure. | The best of many noisy tries is biased upward ([alignment researchers][aar]). Capping submissions did not stop overfitting ([automated researcher][w2s]). |
 | The brief carries every contribution and the claims under them, not only the next test | A brief copied the current test out of the project's direction file and left out all four contributions; the user had to ask what they would get. In another project, most card-hours of one stretch went to a lesser claim while the main one waited. | None found; this rests on the runs. |
@@ -49,6 +62,11 @@ The first draft changed what the agent should think about but not the shape of i
 [bp]: https://code.claude.com/docs/en/best-practices
 [pm]: https://code.claude.com/docs/en/permission-modes
 [goal]: https://code.claude.com/docs/en/goal
+[context]: https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model
+[hooks]: https://code.claude.com/docs/en/hooks#sessionstart
+[codex-hooks]: https://learn.chatgpt.com/docs/hooks#precompact
+[compact]: https://antigravity.google/docs/commands/compact/
+[evals]: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
 [cc]: https://www.anthropic.com/engineering/building-c-compiler
 [hd]: https://www.anthropic.com/engineering/harness-design-long-running-apps
 [lrc]: https://www.anthropic.com/research/long-running-claude

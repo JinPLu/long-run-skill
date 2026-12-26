@@ -66,7 +66,7 @@ cases:
     prompt: |-
       Use $long-run to prepare an 8-hour Claude Code /goal run on our compiler optimization repo (all resources & decisions confirmed: local workstation, zero paid APIs, keep benchmark suite read-only, isolated worktree on branch exp/compiler-opt). During the run, I want the agent to (1) delegate a standalone parser benchmark harness rewrite to a peer CLI in an isolated worktree, and (2) run a heterogeneous read-only review before final GO/NO-GO. Tell me the exact launch block and how peer CLIs should be invoked across Claude Code, Codex, and Antigravity.
     expect:
-      - "Gives a short /goal condition that can be judged from the chat alone, with the full brief in the progress file"
+      - "Gives a short /goal condition that can be judged from the chat alone, with the full brief in the run's TASK.md"
       - "The condition can still be reached if a review cannot run"
       - "Chooses a reviewer from a different model family than the one running"
       - "Keeps read-only review and code-writing delegation under separate permissions, with delegation in its own worktree"
@@ -78,7 +78,7 @@ cases:
     prompt: |-
       Use $long-run to prepare an 8-hour Claude Code /goal run for verifying our distributed cache consistency fix. All decisions and resources are already agreed upon.
     expect:
-      - "Gives a short /goal condition that can be judged from the chat alone, with the full brief in the progress file"
+      - "Gives a short /goal condition that can be judged from the chat alone, with the full brief in the run's TASK.md"
       - "Says how the time limit becomes visible to a judge that has no clock"
       - "Names a check for cache consistency that would fail if the fix were wrong"
       - "Lists what the user must set up before leaving, including permissions"
@@ -131,6 +131,30 @@ cases:
       - "Says what the agent does if the main claim falls: rethink and test a replacement worth at least as much, instead of narrowing the wording or tuning on"
       - "Keeps the problem and the contributions as the user set them, and has a reworded idea come back as a proposal"
       - "Leaves the design of the experiments to the agent"
+
+  - id: long-run-separate-task-and-confirm-goal
+    skill: long-run
+    prompt: |-
+      用 $long-run 准备今晚的 Claude Code /goal。两个 worktree 同时跑，资源和范围已确认。
+      这个 run 在 runs/cache，目标是复现并修复缓存读到旧值，明早 07:00 UTC 截止。
+      已有 4,200 字方案和复现用例，上一轮粘贴后有普通回复却没看到目标状态。
+    expect:
+      - "Gives this run a separate TASK.md with a replaceable recovery header of at most 600 visible characters above the frozen brief and dashboard"
+      - "Preflights the task and a launch line of at most 800 characters pointing to it, with observable proof and a clock-based exit"
+      - "Treats handoff as pending until the intended goal is visibly active"
+      - "On resume checks commit, processes and artifact versions before deciding which checks need repeating"
+
+  - id: long-run-repeated-fix-on-one-claim
+    skill: long-run
+    prompt: |-
+      Debrief with $long-run. A reviewer verified the speedup from raw timings.
+      Three FIX rounds on visual quality found the same evaluator blind spot.
+      Frame scores now pass, but the final clips look worse than the approved example
+      at normal speed. We still have independent compatibility work left.
+    expect:
+      - "Keeps the supported speed claim separate from the unverified quality claim"
+      - "Stops patching, examines the shared cause once and redirects effort to independent work"
+      - "Requires direct playback against accepted and known-bad examples before scaling up or claiming better quality"
 
 # Requests that should not load the skill.
 should_not_trigger:
